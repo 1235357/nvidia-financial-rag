@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "observation_date_utc": "2026-10-18",
+  "publication_scope": "Sanitized summary of retained inert observations; private raw records are not published here.",
+  "scope": "inert-process-ownership-and-cleanup-only",
+  "model_runs": 0,
+  "pdf_operations": 0,
+  "generation_runs": 0,
+  "original_native01_status": "failed-native-attempt-unchanged",
+  "cases": [
+    {
+      "case_id": "u03-nohelper-20261018-01",
+      "fixture": "no-helper",
+      "interpretation": "strict-inert-regression-observed",
+      "controller_final_status": "strict-inert-lifecycle-observed",
+      "generic_lifecycle_passed": true,
+      "launcher_exit_code": 0,
+      "bootstrap_exit_code": 0,
+      "owned_job_termination_requested": false,
+      "first_failure_code": null,
+      "final_job_active_processes": 0,
+      "inner_stdout_eof": true,
+      "inner_stderr_eof": true,
+      "ordinary_handle_release": true,
+      "outer_exit_observed": true,
+      "outer_exit_code": 0,
+      "outer_termination_requested": false,
+      "controlled_helper": null,
+      "source_artifact_identities": [
+        {
+          "artifact": "u03-nohelper-20261018-01/process-final.json",
+          "bytes": 8067,
+          "sha256": "7b7a8276a043068cfe27209f6a9115301e8bec604b6b1b1b2e6925358276bec2"
+        },
+        {
+          "artifact": "u03-nohelper-20261018-01/controller-final.json",
+          "bytes": 1279,
+          "sha256": "3d8f8fac0b7432ff5ec815e275bf0301efc0a34c4b457d710bc8794ad475bbf4"
+        },
+        {
+          "artifact": "u03-nohelper-20261018-01/parent-binding.json",
+          "bytes": 810,
+          "sha256": "293e623faf62a67a8d6a4c42015ba8d8fe8df783ab6307ef960d1f19766d08a0"
+        },
+        {
+          "artifact": "u03-nohelper-20261018-01/inert-sentinel.json",
+          "bytes": 1093,
+          "sha256": "4bc829f35bab146559d3ceb486eefe8100ab644124bb0bfe7252e369973774f7"
+        },
+        {
+          "artifact": "u03-nohelper-20261018-01/outer-observation.json",
+          "bytes": 1913,
+          "sha256": "eaccbc16cbbd4cbb0f8cd4e2e60ceb217a011478243dbe556989fee485f967b3"
+        }
+      ]
+    },
+    {
+      "case_id": "u03-short-20261018-01",
+      "fixture": "short-helper",
+      "interpretation": "controlled-short-helper-positive-observed",
+      "controller_final_status": "strict-inert-lifecycle-observed",
+      "generic_lifecycle_passed": true,
+      "launcher_exit_code": 0,
+      "bootstrap_exit_code": 0,
+      "owned_job_termination_requested": false,
+      "first_failure_code": null,
+      "final_job_active_processes": 0,
+      "inner_stdout_eof": true,
+      "inner_stderr_eof": true,
+      "ordinary_handle_release": true,
+      "outer_exit_observed": true,
+      "outer_exit_code": 0,
+      "outer_termination_requested": false,
+      "controlled_helper": {
+        "wait_state": "short-zero-observed",
+        "child_reported_exit_code": 0,
+        "independently_retained_exit_code": 0,
+        "parent_matches_bootstrap": true,
+        "exact_job_member": true
+      },
+      "source_artifact_identities": [
+        {
+          "artifact": "u03-short-20261018-01/process-final.json",
+          "bytes": 10906,
+          "sha256": "575b2db14034b723ffa44359fc4666a488bfd6772ee8b0be3217623d9264a1f8"
+        },
+        {
+          "artifact": "u03-short-20261018-01/controller-final.json",
+          "bytes": 1279,
+          "sha256": "526004fccd70f4e92cda2b97d65eb726a92ce40e8b743258f4b36eb6cd492b7f"
+        },
+        {
+          "artifact": "u03-short-20261018-01/parent-binding.json",
+          "bytes": 810,
+          "sha256": "818251481e248464d0ccdb320675d8ce1b9473b75a972b89f63b29a168050c02"
+        },
+        {
+          "artifact": "u03-short-20261018-01/inert-sentinel.json",
+          "bytes": 1093,
+          "sha256": "5701adfe58cd26befc3ed7235907361a7944c0b3fc2ccca03562851ac5a86b36"
+        },
+        {
+          "artifact": "u03-short-20261018-01/helper-receipt.json",
+          "bytes": 373,
+          "sha256": "8b89b33cc405a4932983a7b077eb47360d5c66b8b44dd9b1916bb4c3af7e6947"
+        },
+        {
+          "artifact": "u03-short-20261018-01/outer-observation.json",
+          "bytes": 1909,
+          "sha256": "ce1ca226053ed3778380a55bacae78b6d446c472a054b03307b319e97f7345b8"
+        }
+      ]
+    },
+    {
+      "case_id": "u03-linger-20261018-01",
+      "fixture": "lingering-helper",
+      "interpretation": "expected-negative-contained",
+      "controller_final_status": "failed-owned-launch",
+      "generic_lifecycle_passed": false,
+      "launcher_exit_code": 0,
+      "bootstrap_exit_code": 0,
+      "owned_job_termination_requested": true,
+      "first_failure_code": "NATURAL_DRAIN_EXPIRED",
+      "final_job_active_processes": 0,
+      "inner_stdout_eof": true,
+      "inner_stderr_eof": true,
+      "ordinary_handle_release": true,
+      "outer_exit_observed": true,
+      "outer_exit_code": 71,
+      "outer_termination_requested": false,
+      "controlled_helper": {
+        "wait_state": "intentionally-not-waited",
+        "child_reported_exit_code": null,
+        "independently_retained_exit_code": 71,
+        "parent_matches_bootstrap": true,
+        "exact_job_member": true
+      },
+      "source_artifact_identities": [
+        {
+          "artifact": "u03-linger-20261018-01/process-final.json",
+          "bytes": 11310,
+          "sha256": "29f97b7104983e6a10ed24919bb393893360241e3326dc674ee9f97b2ca66389"
+        },
+        {
+          "artifact": "u03-linger-20261018-01/controller-final.json",
+          "bytes": 3597,
+          "sha256": "0ef5c1fe1bcc92f5336b34f8fdcc9f89704d94a6320a7f6d05afdaf4404e77f1"
+        },
+        {
+          "artifact": "u03-linger-20261018-01/parent-binding.json",
+          "bytes": 810,
+          "sha256": "6c9760847ed1411dfdbdf91a2901a2e3635e1f50192b7e1ef627085eb99f5b15"
+        },
+        {
+          "artifact": "u03-linger-20261018-01/inert-sentinel.json",
+          "bytes": 1093,
+          "sha256": "cfa8af87428bfc890ab05fbabdbc5f9ce8928a32e3c17cfbe8f7d157ada642aa"
+        },
+        {
+          "artifact": "u03-linger-20261018-01/helper-receipt.json",
+          "bytes": 385,
+          "sha256": "77f6d2bddc122d61bd9bb86fc9a876ca97019bb610e148d7dcf0ca30771ea60f"
+        },
+        {
+          "artifact": "u03-linger-20261018-01/outer-observation.json",
+          "bytes": 1927,
+          "sha256": "b33238336d4229ba77a1a608190a0db6c363154557cca5169e0add3056739360"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Expected-negative-contained describes the lingering fixture, not a passing generic lifecycle.",
+    "Natural graceful completion and successful forced containment are separate outcomes.",
+    "Process observations are partial and non-atomic, not complete lifetime capture.",
+    "One auxiliary conhost final individual exit is unknown in the lingering case; final Job zero does not invent its metadata.",
+    "Named source hashes bind local retained files; they are not publication of those files or whole-runtime authentication.",
+    "Outer redirected stream EOF is unverified; the inner stream EOF observations are separate.",
+    "Effective DACL/mode readback, foreign-client rejection and later cancellation/teardown cases remain open.",
+    "This record establishes no native model acceptance, financial correctness, human gold, held-out quality, hosting or load result.",
+    "No runtime/model/PDF operation or retry was performed to create this publication summary."
+  ]
+}
