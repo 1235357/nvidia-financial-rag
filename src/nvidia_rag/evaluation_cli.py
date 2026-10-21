@@ -1,4 +1,4 @@
-"""Installed retrieval evaluation and result-bound relevance review command."""
+"""Installed retrieval evaluation and explicit source/relevance review commands."""
 from __future__ import annotations
 
 import argparse
@@ -21,6 +21,13 @@ class _BoundedParser(argparse.ArgumentParser):
 _ERROR_TYPES = frozenset({'ValueError', 'RuntimeError', 'OSError', 'FileNotFoundError',
     'PermissionError', 'ImportError', 'ModuleNotFoundError', 'TypeError', 'MemoryError',
     'EvaluationError'})
+
+_COMMAND_OUTPUTS = {
+    'run': ('receipt_sha256', 'output_dir', 'receipt.json'),
+    'import-review': ('review_import_sha256', 'output_path', None),
+    'prepare-financial-review': ('financial_packet_commit_sha256', 'output_dir', 'commit.json'),
+    'import-financial-review': ('financial_import_commit_sha256', 'output_dir', 'commit.json'),
+}
 
 
 def _worker_command(config_path, status_path):
@@ -48,12 +55,16 @@ def _status_from_worker(options):
         if not isinstance(status, dict):
             raise ValueError('Invalid worker status')
         if result.returncode == 0:
-            key = 'receipt_sha256' if options['command'] == 'run' else 'review_import_sha256'
+            key, output_option, filename = _COMMAND_OUTPUTS[options['command']]
             if (set(status) != {'status', key} or status['status'] != 'complete'
                 or not isinstance(status[key], str) or re.fullmatch('[0-9a-f]{64}', status[key]) is None):
                 raise ValueError('Invalid worker status')
-            artifact = (options['output_dir'] / 'receipt.json' if options['command'] == 'run'
-                        else options['output_path'])
+            artifact = options[output_option]
+            if filename is not None:
+                artifact = artifact / filename
+            if options['command'] in ('prepare-financial-review', 'import-financial-review'):
+                from .financial_adjudication import load_financial_bundle
+                load_financial_bundle(options['output_dir'])
             if sha256(artifact.read_bytes()).hexdigest() != status[key]:
                 raise ValueError('Worker artifact changed')
         elif (result.returncode != 1 or set(status) != {'status', 'error_type'}
@@ -80,6 +91,18 @@ def _parser():
     review = commands.add_parser("import-review", help="validate supplied relevance judgments against a completed run")
     for name in ("run-dir", "review-path", "output-path"):
         review.add_argument("--" + name, type=Path, required=True)
+    prepare = commands.add_parser('prepare-financial-review',
+        help='prepare a blank source-review packet for exposed development questions')
+    for name in ('questions-path', 'source-registry-path', 'fiscal-declarations-path',
+                 'cell-index-path', 'source-plan-path', 'source-dir', 'output-dir'):
+        prepare.add_argument('--' + name, type=Path, required=True)
+    for name in ('provenance-path', 'rationale-dir'):
+        prepare.add_argument('--' + name, type=Path)
+    financial = commands.add_parser('import-financial-review',
+        help='retain supplied source judgments and export accepted development questions')
+    for name in ('packet-dir', 'review-path', 'source-dir', 'output-dir'):
+        financial.add_argument('--' + name, type=Path, required=True)
+    financial.add_argument('--predecessor-dir', type=Path)
     return parser
 
 

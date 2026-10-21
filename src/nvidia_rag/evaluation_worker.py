@@ -14,6 +14,9 @@ def execute(options):
     paths = {'artifact_dir', 'source_registry', 'questions', 'output_dir', 'reference',
              'vector_dir', 'model_cache_dir', 'statement_source_dir',
              'statement_fiscal_declarations', 'run_dir', 'review_path', 'output_path'}
+    paths |= {'questions_path', 'source_registry_path', 'fiscal_declarations_path',
+              'cell_index_path', 'source_plan_path', 'provenance_path',
+              'rationale_dir', 'source_dir', 'packet_dir', 'predecessor_dir'}
     for key in paths & options.keys():
         if options[key] is not None:
             options[key] = Path(options[key])
@@ -24,6 +27,15 @@ def execute(options):
         run_evaluation(**options)
         return {'status': 'complete', 'receipt_sha256':
                 sha256((options['output_dir'] / 'receipt.json').read_bytes()).hexdigest()}
+    if command in ('prepare-financial-review', 'import-financial-review'):
+        from .financial_adjudication import prepare_financial_review, import_financial_review
+        operation, digest_key = (
+            (prepare_financial_review, 'financial_packet_commit_sha256')
+            if command == 'prepare-financial-review' else
+            (import_financial_review, 'financial_import_commit_sha256'))
+        operation(**options)
+        return {'status': 'complete', digest_key:
+                sha256((options['output_dir'] / 'commit.json').read_bytes()).hexdigest()}
     if command != 'import-review':
         raise ValueError('Unknown worker command')
     from .evaluation_review import import_review

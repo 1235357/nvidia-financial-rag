@@ -98,6 +98,40 @@ Import verifies the completed run before and immediately before writing. It bind
 
 The summary reports judged relevant, judged irrelevant, unjudged, empty retrieval and candidate-weighted coverage. Null does not count as zero. When no candidates exist, coverage is null rather than an invented success rate. Page recall/MRR and gate metrics in the original run are against supplied page labels; judgment coverage is a different measure. Neither alone establishes generated-answer faithfulness, financial value/unit/period correctness, human gold or held-out independence.
 
+## Prepare and retain supplied financial source judgments
+
+Financial source review is a separate workflow from the candidate relevance grades above. `prepare-financial-review` creates a blank packet for explicitly exposed development questions. It binds the unchanged questions to a supplied source registry, fiscal declarations, retained native statement-cell index and explicit source plan. It stream-hashes the referenced local PDFs; it does not parse a PDF, retrieve passages, construct a model or generate an answer.
+
+```text
+nvidia-rag-evaluate prepare-financial-review --questions-path <absolute-questions.jsonl> --source-registry-path <absolute-registry.json> --fiscal-declarations-path <absolute-declarations.json> --cell-index-path <absolute-native-index.json> --source-plan-path <absolute-source-plan.json> --source-dir <absolute-pdf-directory> --output-dir <absolute-new-packet-directory>
+```
+
+Use `--provenance-path` for the existing page-anchor provenance body and `--rationale-dir` when the source plan references negative-rationale artifacts. The plan names each exact query hash, proposed outcome, candidate cell IDs and prior development exposure. This first schema accepts development material only; it cannot turn an exposed question or a supplied `independent_attested` relationship into held-out evidence. All paths are absolute local paths. The destination must be new, its parent must exist, and it must be outside the selected inputs. Existing outputs, symlinks, junctions, physical aliases, inconsistent identities and unsupported schemas are refused.
+
+| Prepared artifact | Purpose |
+| --- | --- |
+| `inputs/` | Exact selected non-PDF bodies, including referenced rationale JSON |
+| `packet.json` | All original questions, candidate source cells, PDF identities, exposure metadata and derived warnings |
+| `review.json` | One initially null decision per question, with the packet and exact query hashes |
+| `review.txt` | Readable queries, absolute local PDF locators, URLs, physical pages, source fields and edit instructions |
+| `commit.json` | Final canonical inventory of the complete prepared bundle |
+
+Copy `review.json` outside the prepared directory and edit only each row's `decision`. A row can remain null or receive an explicit `accept`, `reject`, `dispute` or `defer` decision. Supplied decisions retain reviewer kind, claimed inspection method, inspected byte hashes, checks and a note. These fields record an attestation; the program does not authenticate a reviewer or establish that a PDF was opened. `review.txt` is a reading aid; the machine JSON governs import.
+
+Evidence acceptance selects exactly one listed native cell and requires explicit checks of the question, source identity, statement, row, period, unit, value and locator. Its amount and period come from that retained cell. An accepted negative outcome (`refuse`, `clarify` or `unsupported`) selects no positive cell and instead requires the proposed bound rationale and explicit negative checks. It exports an unanswerable retrieval question with no invented financial value or expected answer. Multi-cell calculations require a later schema rather than flattening several values into one label.
+
+```text
+nvidia-rag-evaluate import-financial-review --packet-dir <absolute-prepared-directory> --review-path <absolute-reviewed-copy.json> --source-dir <absolute-pdf-directory> --output-dir <absolute-new-import-directory>
+```
+
+Import verifies the prepared bundle and the local PDF identities again. It retains the complete prepared packet, exact supplied review, every row's decision and an all-row summary in `ledger.json`. Only accepted rows appear in `accepted-questions.jsonl`; `export-map.json` binds those rows to their original ledger positions. Rejected, disputed, deferred and unreviewed rows remain in the ledger denominator. No accepted rows produces a valid empty JSONL, not an evaluable dataset. `--predecessor-dir` explicitly links a correction to one verified earlier import; conflicting histories are preserved rather than silently overwritten.
+
+The export round-trips through the existing strict question parser. Period and unit annotations are compact JSON strings that preserve annual versus monthly duration, literal currency symbols and scale; `$` does not become verified USD. The resulting source locator binds the ledger digest and question ID. Supplied assistant judgments stay assistant judgments, human-attested labels remain unauthenticated, and all rows retain development exposure. Successful import is neither a financial accuracy score nor a generated-answer assessment.
+
+From Python, `nvidia_rag.financial_adjudication.load_financial_bundle(Path(<absolute-directory>))` checks the fixed complete graph, raw input identities, canonical generated bodies, review decisions, summaries and export projection without opening external PDFs or rerunning extraction. Preparation and import separately check the current selected local PDFs. The retained native index and page-anchor provenance can contain different text representations; preserving their hashes does not assert that offsets have been mapped or visually adjudicated.
+
+The final `commit.json` is written last. A failure before it exists leaves an incomplete directory. An error during or after its write can leave a valid but unacknowledged bundle: preserve it and inspect it with the loader. Never overwrite or delete that directory as an automatic retry. A completed load proves internal consistency, not source truth, reviewer identity or a signature. The parent command validates this graph and the reported commit digest before printing its bounded terminal status. Both new subcommands expose their exact options through `--help`.
+
 ## Verify an installed consumer
 
 From a working directory outside the checkout, use a fresh core-only environment containing the exact wheel:

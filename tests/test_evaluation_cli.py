@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from test_evaluation_run import case
+from test_financial_adjudication import supplied as financial_inputs
 
 
 def library():
@@ -27,6 +28,122 @@ def test_help_does_not_import_sentence_transformers(capsys):
     assert error.value.code == 0
     assert "import-review" in capsys.readouterr().out
     assert "sentence_transformers" not in sys.modules
+
+
+@pytest.mark.parametrize('command', ['prepare-financial-review', 'import-financial-review'])
+def test_financial_help_does_not_load_intake_or_question_parser(command):
+    program = '''
+import sys
+class NoIntake:
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname in {'nvidia_rag.financial_adjudication', 'nvidia_rag.evaluation_inputs'}:
+            raise ImportError('Help must not load intake or parser')
+sys.meta_path.insert(0, NoIntake())
+from nvidia_rag.evaluation_cli import main
+raise SystemExit(main([sys.argv[1], '--help']))
+'''
+    environment = {**os.environ, 'PYTHONPATH': str(Path(__file__).resolve().parents[1] / 'src')}
+    result = subprocess.run([sys.executable, '-B', '-c', program, command], env=environment,
+                            capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stderr
+    assert '--output-dir' in result.stdout
+    assert result.stderr == ''
+
+
+@pytest.mark.parametrize('command,fields,optional', [
+    ('prepare-financial-review', ('questions_path', 'source_registry_path',
+        'fiscal_declarations_path', 'cell_index_path', 'source_plan_path',
+        'source_dir', 'output_dir'), ('provenance_path', 'rationale_dir')),
+    ('import-financial-review', ('packet_dir', 'review_path', 'source_dir',
+        'output_dir'), ('predecessor_dir',)),
+])
+def test_financial_commands_keep_explicit_paths_and_optional_defaults(tmp_path, command, fields, optional):
+    arguments = [command]
+    for name in fields:
+        arguments.extend(('--' + name.replace('_', '-'), str(tmp_path / name)))
+    options = vars(library()._parser().parse_args(arguments))
+    assert options['command'] == command
+    assert all(options[name] == tmp_path / name for name in fields)
+    assert all(options[name] is None for name in optional)
+
+
+@pytest.mark.parametrize('command,key', [
+    ('prepare-financial-review', 'financial_packet_commit_sha256'),
+    ('import-financial-review', 'financial_import_commit_sha256'),
+])
+def test_financial_status_requires_bundle_readback_and_exact_digest(
+        tmp_path, monkeypatch, command, key):
+    from hashlib import sha256
+    from types import ModuleType
+    module = library()
+    intake = ModuleType('nvidia_rag.financial_adjudication')
+    loaded = []
+    intake.load_financial_bundle = lambda directory: loaded.append(directory) or {}
+    monkeypatch.setitem(sys.modules, intake.__name__, intake)
+    output = tmp_path / 'bundle'
+    output.mkdir()
+    commit = output / 'commit.json'
+    commit.write_bytes(b'{"synthetic":"commit"}\n')
+    expected = sha256(commit.read_bytes()).hexdigest()
+    def worker(config, status):
+        script = 'import sys;from pathlib import Path;Path(sys.argv[1]).write_text(sys.argv[2],encoding="utf-8")'
+        return [sys.executable, '-I', '-B', '-c', script, str(status),
+                json.dumps({'status': 'complete', key: expected})]
+    monkeypatch.setattr(module, '_worker_command', worker)
+    assert module._status_from_worker({'command': command, 'output_dir': output}) == {
+        'status': 'complete', key: expected}
+    assert loaded == [output]
+    commit.write_bytes(b'{"synthetic":"changed-after-worker"}\n')
+    with pytest.raises(ValueError, match='Worker artifact changed'):
+        module._status_from_worker({'command': command, 'output_dir': output})
+    commit.write_bytes(b'{"synthetic":"commit"}\n')
+    intake.load_financial_bundle = lambda directory: (_ for _ in ()).throw(ValueError('incomplete'))
+    with pytest.raises(ValueError):
+        module._status_from_worker({'command': command, 'output_dir': output})
+
+
+def test_financial_commands_use_actual_worker_and_retain_all_unreviewed_rows(
+        financial_inputs, tmp_path, capsys):
+    module = library()
+    output = tmp_path / 'actual-worker-prepared'
+    arguments = ['prepare-financial-review', '--output-dir', str(output)]
+    for name, value in financial_inputs['args'].items():
+        if value is not None:
+            arguments.extend(('--' + name.replace('_', '-'), str(value)))
+    assert module.main(arguments) == 0
+    capture = capsys.readouterr()
+    prepared_status = json.loads(capture.out)
+    assert capture.err == '' and len(capture.out) < 200
+    assert set(prepared_status) == {'status', 'financial_packet_commit_sha256'}
+    assert prepared_status['status'] == 'complete'
+    review = json.loads((output / 'review.json').read_bytes())
+    assert len(review['rows']) == 3 and all(r['decision'] is None for r in review['rows'])
+    reviewed = tmp_path / 'actual-worker-review.json'
+    reviewed.write_text(json.dumps(review), encoding='utf-8')
+    imported = tmp_path / 'actual-worker-imported'
+    import_arguments = ['import-financial-review', '--packet-dir', str(output),
+        '--review-path', str(reviewed), '--source-dir', str(financial_inputs['root']),
+        '--output-dir', str(imported)]
+    assert module.main(import_arguments) == 0
+    capture = capsys.readouterr()
+    imported_status = json.loads(capture.out)
+    assert capture.err == '' and len(capture.out) < 200
+    assert set(imported_status) == {'status', 'financial_import_commit_sha256'}
+    ledger = json.loads((imported / 'ledger.json').read_bytes())
+    assert ledger['summary']['rows'] == 3
+    assert ledger['summary']['states']['unreviewed'] == 3
+    assert (imported / 'accepted-questions.jsonl').read_bytes() == b''
+    # A supplied malformed decision fails in the actual worker, and its custom
+    # exception is normalized without echoing private review content.
+    review['rows'][0]['decision'] = {'private-review-content': 'must-not-appear'}
+    reviewed.write_text(json.dumps(review), encoding='utf-8')
+    rejected = tmp_path / 'actual-worker-refused'
+    import_arguments[-1] = str(rejected)
+    assert module.main(import_arguments) == 1
+    capture = capsys.readouterr()
+    assert capture.out == ''
+    assert json.loads(capture.err) == {'status': 'failed', 'error_type': 'EvaluationError'}
+    assert not rejected.exists()
 
 
 def test_lexical_command_prints_bounded_identity_without_question(tmp_path, capsys):
