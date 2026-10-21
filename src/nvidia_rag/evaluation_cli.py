@@ -81,7 +81,7 @@ def _parser():
     for name in ("artifact-dir", "source-registry", "questions", "output-dir"):
         run.add_argument("--" + name, type=Path, required=True)
     run.add_argument("--mode", choices=("development", "acceptance-candidate"), required=True)
-    run.add_argument("--backend", choices=("lexical", "cached-bge"), required=True)
+    run.add_argument("--backend", choices=("lexical", "lexical-no-stopwords", "cached-bge"), required=True)
     run.add_argument("--top-k", type=int, required=True)
     run.add_argument("--threshold", type=float, required=True)
     for name in ("reference", "vector-dir", "model-cache-dir", "statement-source-dir", "statement-fiscal-declarations"):

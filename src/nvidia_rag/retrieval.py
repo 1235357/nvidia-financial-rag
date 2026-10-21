@@ -74,9 +74,11 @@ class TaskSourceRetriever:
 class TfidfRetriever:
     """Lexical control baseline; it is not presented as semantic retrieval."""
 
-    def __init__(self, chunks: Sequence[Chunk]) -> None:
+    def __init__(self, chunks: Sequence[Chunk], *, stop_words: str | None = "english") -> None:
+        if stop_words is not None and (type(stop_words) is not str or stop_words != "english"):
+            raise ValueError("stop_words must be 'english' or None")
         self._chunks = _validate_chunks(chunks)
-        self._vectorizer = TfidfVectorizer(stop_words="english")
+        self._vectorizer = TfidfVectorizer(stop_words=stop_words)
         self._matrix = self._vectorizer.fit_transform(chunk.text for chunk in self._chunks)
 
     def retrieve(self, query: str, *, top_k: int) -> list[ScoredChunk]:

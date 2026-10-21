@@ -36,6 +36,30 @@ The parent command parses arguments and starts a separate worker with the same P
 
 The threshold is explicit and must be finite between zero and one; top K is an integer from 1 through 1,000. The example threshold is a lexical inspection setting, not calibrated financial acceptance. Complete ranking is retained before the evidence gate. Repeat `--document-id` to limit retrieval to a nonempty registered run-wide document scope; omitting it selects all registered documents. A page label does not silently choose the retrieval scope.
 
+Two explicit lexical controls are available:
+
+| Backend | Stop-word policy | Interpretation |
+| --- | --- | --- |
+| `lexical` | scikit-learn English stop words | Preserves the original control, including removal of words such as `three` and `six` |
+| `lexical-no-stopwords` | No stop-word removal | Retains those word tokens for a separately recorded comparison |
+
+Select the second with `--backend lexical-no-stopwords`; all other run options
+have the same meaning. Both use the existing TF-IDF weighting, word tokenizer,
+document scope and cosine ranking, require only core dependencies, and refuse
+semantic model/vector/native-routing options. The selected backend is retained
+in the canonical run configuration. Existing `lexical` calls keep their original
+behavior; there is no automatic fallback or question rewriting.
+
+Disabling stop words does not make this a financial parser. The unchanged
+[default tokenizer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html)
+ignores punctuation and single-character tokens, so numeric `3` and `6` can
+still disappear. It does not normalize `FY2025`, dates, currency or singular and
+plural forms. Retaining `three` and `six` does not guarantee a different Top K,
+a source-page hit or a financially correct answer. Compare both configurations
+on the same frozen corpus, raw questions, document scope, K and threshold, and
+retain failures. Old run graphs can be inspected with the updated loader;
+packages predating this option cannot load a graph naming the new backend.
+
 Two modes are available:
 
 | Mode | Required registration and reference | Interpretation |

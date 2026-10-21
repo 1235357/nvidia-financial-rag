@@ -32,6 +32,7 @@ REQUIRED_MODEL_FILES = frozenset({"model.safetensors", "config.json", "modules.j
     "tokenizer_config.json", "sentence_bert_config.json", "1_Pooling/config.json"})
 _MODEL_NAME = "BAAI/bge-small-en-v1.5"
 _MODEL_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+_LEXICAL_BACKENDS = frozenset({"lexical", "lexical-no-stopwords"})
 _CONFIG_FIELDS = {"mode", "backend", "top_k", "threshold", "document_ids", "routing_policy",
     "model_execution_origin", "model_name", "model_revision", "device", "local_files_only"}
 _DIGEST = re.compile(r"[0-9a-f]{64}\Z")
@@ -178,7 +179,8 @@ def _settings(*, mode, backend, top_k, threshold, document_ids, routing_policy,
               vector_dir, model_cache_dir, statement_source_dir, statement_fiscal_declarations,
               reference, model_factory):
     _require(mode in ("development", "acceptance-candidate"), "unsupported evaluation mode")
-    _require(backend in ("lexical", "cached-bge"), "unsupported retrieval backend")
+    _require(type(backend) is str and backend in _LEXICAL_BACKENDS | {"cached-bge"},
+             "unsupported retrieval backend")
     _require(type(top_k) is int and 1 <= top_k <= 1000, "top_k must be an integer from 1 through 1000")
     _require(type(threshold) in (int, float) and math.isfinite(threshold) and 0 <= threshold <= 1,
              "threshold must be finite from zero through one")
@@ -191,7 +193,7 @@ def _settings(*, mode, backend, top_k, threshold, document_ids, routing_policy,
              "statement source and fiscal declarations must be paired")
     _require((routing_policy == "source-bound-period") == (statement_source_dir is not None),
              "source-bound-period requires its native source/declaration pair")
-    if backend == "lexical":
+    if backend in _LEXICAL_BACKENDS:
         _require(vector_dir is None and model_cache_dir is None and model_factory is None
             and routing_policy == "none", "lexical backend has unsupported model or routing options")
     else:
@@ -371,9 +373,9 @@ def run_evaluation(*, artifact_dir, source_registry, questions, output_dir, mode
         model_identity = model_snapshot_identity(cache)
     config = {"mode": mode, "backend": backend, "top_k": top_k, "threshold": threshold,
         "document_ids": sorted(scope), "routing_policy": routing_policy,
-        "model_execution_origin": None if backend == "lexical" else ("cached-local-only" if model_factory is None else "operator-injected"),
-        "model_name": None if backend == "lexical" else _MODEL_NAME,
-        "model_revision": None if backend == "lexical" else _MODEL_REVISION,
+        "model_execution_origin": None if backend in _LEXICAL_BACKENDS else ("cached-local-only" if model_factory is None else "operator-injected"),
+        "model_name": None if backend in _LEXICAL_BACKENDS else _MODEL_NAME,
+        "model_revision": None if backend in _LEXICAL_BACKENDS else _MODEL_REVISION,
         "device": "cpu" if backend == "cached-bge" and model_factory is None else None,
         "local_files_only": True if backend == "cached-bge" and model_factory is None else None}
     config_body = canonical_json(config)
@@ -440,10 +442,12 @@ def run_evaluation(*, artifact_dir, source_registry, questions, output_dir, mode
             "questions": [asdict(question) for question in registered],
             "reference": [asdict(question) for question in reference_rows]}
         freeze_identity = writer.json(FREEZE_FILE, freeze)
-        if backend == "lexical":
+        if backend in _LEXICAL_BACKENDS:
             from .corpus import DocumentScopeRetriever
             from .retrieval import TfidfRetriever
-            retriever = DocumentScopeRetriever(TfidfRetriever(corpus.chunks), document_ids=scope)
+            lexical = (TfidfRetriever(corpus.chunks) if backend == "lexical"
+                       else TfidfRetriever(corpus.chunks, stop_words=None))
+            retriever = DocumentScopeRetriever(lexical, document_ids=scope)
         else:
             from .runtime import build_bge_retriever
             model = load_cached_model(cache) if model_factory is None else model_factory()
@@ -503,7 +507,7 @@ def _inventory(inputs, config):
                 *("package/" + name for name in _package_files())}
     if config["mode"] == "acceptance-candidate":
         expected.add("reference")
-    if config["backend"] == "lexical":
+    if config["backend"] in _LEXICAL_BACKENDS:
         _require(all(config[name] is None for name in (
             "model_execution_origin", "model_name", "model_revision", "device", "local_files_only")),
             "lexical run has unexpected model metadata")
