@@ -1,0 +1,3079 @@
+{
+  "corpus_chunks": 3240,
+  "corpus_documents": 10,
+  "diagnosis_source_sha256": "154c997c2c9edf8a3db09a7e055c00b0a70dea2b30f6c93cb85f1d3f51712b1d",
+  "encoder_runs": 0,
+  "financial_correctness": "unestablished",
+  "generation_runs": 0,
+  "held_out_questions": 0,
+  "human_gold": 0,
+  "implementation_commit": "972e151a5fbfb7e5c1462750fa5173095bf9750e",
+  "kind": "partial_unsigned_development_evidence_excerpt",
+  "limits": "This excerpt omits original PDFs, corpus/run bodies and installed dependency closure. It cannot independently replay or authenticate the full archives. Posthoc selected-text dot products diagnose the retained failures, not a new ranking or causal benchmark. Source pages are nonexhaustive; a missed supplied page is not proof that every other page is irrelevant.",
+  "primary_page_label_provenance": "Assistant source review, nonexhaustive, explicitly development-exposed; not human gold",
+  "recorded_on": "2026-10-21",
+  "retained_run_trees_unchanged_during_export": true,
+  "runs": [
+    {
+      "backend": "lexical",
+      "config": {
+        "backend": "lexical",
+        "device": null,
+        "document_ids": [
+          "nvidia-fy2021-annual",
+          "nvidia-fy2022-annual",
+          "nvidia-fy2023-annual",
+          "nvidia-fy2024-annual",
+          "nvidia-fy2025-annual",
+          "nvidia-fy2025-q1",
+          "nvidia-fy2025-q2",
+          "nvidia-fy2026-annual",
+          "nvidia-fy2027-q1",
+          "nvidia-fy2027-q2"
+        ],
+        "local_files_only": null,
+        "mode": "development",
+        "model_execution_origin": null,
+        "model_name": null,
+        "model_revision": null,
+        "routing_policy": "none",
+        "threshold": 0.01,
+        "top_k": 5
+      },
+      "freeze_sha256": "bc2d5ec9694368c604a756e24466e9a12f54a2bca28e32a68ff4a93301888c67",
+      "questions": [
+        {
+          "candidates": [
+            {
+              "chunk_id": "nvidia-fy2024-annual:p1:w:91bd3fb52e8d05be",
+              "document_id": "nvidia-fy2024-annual",
+              "page_number": 1,
+              "rank": 1,
+              "score": 0.4004136124376696,
+              "text_sha256": "9fa3d37680ee2d04946b331fe2593b8e40638687b53aa5d539537eec77e1388d"
+            },
+            {
+              "chunk_id": "nvidia-fy2023-annual:p1:w:8adb915c2a290861",
+              "document_id": "nvidia-fy2023-annual",
+              "page_number": 1,
+              "rank": 2,
+              "score": 0.39977503206787934,
+              "text_sha256": "0d457fa5fc866338da19a83ddf905a19c7440788bd787bdfee399c1b3e2f27d7"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-annual:p1:w:4f13f1bb76fc962d",
+              "document_id": "nvidia-fy2025-annual",
+              "page_number": 1,
+              "rank": 3,
+              "score": 0.3990591872688274,
+              "text_sha256": "f13f3322a3a1d58d0a43b271c26807243a40fadcfd559c1041377d091999cf23"
+            },
+            {
+              "chunk_id": "nvidia-fy2022-annual:p1:w:2ecad5f07640c203",
+              "document_id": "nvidia-fy2022-annual",
+              "page_number": 1,
+              "rank": 4,
+              "score": 0.3979656494953338,
+              "text_sha256": "20e53dafdacf2b00c6213ba380ed7e87e24bb555ce9d4daa4148e6426243a0d1"
+            },
+            {
+              "chunk_id": "nvidia-fy2026-annual:p1:w:77cafc67fc8a313d",
+              "document_id": "nvidia-fy2026-annual",
+              "page_number": 1,
+              "rank": 5,
+              "score": 0.39716953450965603,
+              "text_sha256": "df0b7df418d41ced177889d15e98ab21199394db307ed58ba49cd3a5789fbdff"
+            }
+          ],
+          "posthoc_selected_text_diagnosis": {
+            "oov_analyzed_tokens": [
+              "fy2025"
+            ],
+            "query": "What was NVIDIA annual revenue in FY2025?",
+            "question_id": "dev-annual-revenue-fy2025",
+            "selected_texts": [
+              {
+                "absent_query_features": [
+                  "revenue"
+                ],
+                "chunk_id": "nvidia-fy2024-annual:p1:w:91bd3fb52e8d05be",
+                "contributions": [
+                  {
+                    "document_weight": 0.49303620451719427,
+                    "product": 0.32558615579791783,
+                    "query_weight": 0.6603696702491617,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.1671326659008531,
+                    "product": 0.07482745663975177,
+                    "query_weight": 0.4477129365251741,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.4004136124376696,
+                "saved_rank": 1,
+                "saved_score": 0.4004136124376696
+              },
+              {
+                "absent_query_features": [
+                  "revenue"
+                ],
+                "chunk_id": "nvidia-fy2023-annual:p1:w:8adb915c2a290861",
+                "contributions": [
+                  {
+                    "document_weight": 0.4922499094662247,
+                    "product": 0.3250669103943905,
+                    "query_weight": 0.6603696702491617,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.16686612241611676,
+                    "product": 0.07470812167348881,
+                    "query_weight": 0.4477129365251741,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.39977503206787934,
+                "saved_rank": 2,
+                "saved_score": 0.39977503206787934
+              },
+              {
+                "absent_query_features": [
+                  "revenue"
+                ],
+                "chunk_id": "nvidia-fy2025-annual:p1:w:4f13f1bb76fc962d",
+                "contributions": [
+                  {
+                    "document_weight": 0.49136847738753153,
+                    "product": 0.32448483938323686,
+                    "query_weight": 0.6603696702491617,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.1665673287539621,
+                    "product": 0.07457434788559043,
+                    "query_weight": 0.4477129365251741,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.3990591872688273,
+                "saved_rank": 3,
+                "saved_score": 0.3990591872688274
+              },
+              {
+                "absent_query_features": [
+                  "revenue"
+                ],
+                "chunk_id": "nvidia-fy2022-annual:p1:w:2ecad5f07640c203",
+                "contributions": [
+                  {
+                    "document_weight": 0.49002198541874675,
+                    "product": 0.3235956569258173,
+                    "query_weight": 0.6603696702491617,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.16611088602157198,
+                    "product": 0.07436999256951649,
+                    "query_weight": 0.4477129365251741,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.3979656494953338,
+                "saved_rank": 4,
+                "saved_score": 0.3979656494953338
+              },
+              {
+                "absent_query_features": [
+                  "revenue"
+                ],
+                "chunk_id": "nvidia-fy2026-annual:p1:w:77cafc67fc8a313d",
+                "contributions": [
+                  {
+                    "document_weight": 0.48904171527131535,
+                    "product": 0.3229483162518029,
+                    "query_weight": 0.6603696702491617,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.1657785875786946,
+                    "product": 0.0742212182578531,
+                    "query_weight": 0.4477129365251741,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.39716953450965603,
+                "saved_rank": 5,
+                "saved_score": 0.39716953450965603
+              },
+              {
+                "absent_query_features": [
+                  "annual"
+                ],
+                "chunk_id": "nvidia-fy2025-annual:p144:w:cc95cfb11957fd3b",
+                "contributions": [
+                  {
+                    "document_weight": 0.07505633560615647,
+                    "product": 0.04525000909388672,
+                    "query_weight": 0.6028806059934413,
+                    "term": "revenue"
+                  },
+                  {
+                    "document_weight": 0.027869276341771117,
+                    "product": 0.012477435549805908,
+                    "query_weight": 0.4477129365251741,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.05772744464369263,
+                "saved_rank": null,
+                "saved_score": null
+              }
+            ]
+          },
+          "primary_page_hit": false,
+          "query": "What was NVIDIA annual revenue in FY2025?",
+          "query_sha256": "403705164c58beab159099efb9c67e95426ae9a24404bb599d7a0b1260fb4566",
+          "question_id": "dev-annual-revenue-fy2025",
+          "score_gate_has_evidence": true,
+          "supplied_primary_pages": [
+            {
+              "document_id": "nvidia-fy2025-annual",
+              "physical_page": 144
+            }
+          ]
+        },
+        {
+          "candidates": [
+            {
+              "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 31,
+              "rank": 1,
+              "score": 0.3076798137069881,
+              "text_sha256": "8607012172d9c7cef77505c74422fba2eaa01f0b4aa37d9bfe4c7b8e7aacb653"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 2,
+              "rank": 2,
+              "score": 0.30640865813963625,
+              "text_sha256": "b8c2f66615d25df4c425756d07979dbf741dbb608da46fa76feeb917996ebbcb"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 29,
+              "rank": 3,
+              "score": 0.26876721482873267,
+              "text_sha256": "c63bbc8c6573185403a18fb846aa18651284e02f1a9e6a12b3ddb330b5ded383"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 30,
+              "rank": 4,
+              "score": 0.26661932985633924,
+              "text_sha256": "ac2fac95f32215dc303b5128321b1296d368d27bf7d101ced026df7e3fb360a1"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p30:w:e7aea0f024ddc971",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 30,
+              "rank": 5,
+              "score": 0.2522130836683057,
+              "text_sha256": "51809c168d1ffb3c4a6a57009f6f9a1f4c1fd2b0bcaaaed5020e6549c3ae7af8"
+            }
+          ],
+          "posthoc_selected_text_diagnosis": {
+            "oov_analyzed_tokens": [],
+            "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the three-month period ended July 28, 2024, in millions of dollars?",
+            "question_id": "dev-q2-net-income-three-months",
+            "selected_texts": [
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "july",
+                  "month",
+                  "nvidia"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+                "contributions": [
+                  {
+                    "document_weight": 0.23161300345852057,
+                    "product": 0.06511515393173373,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.32366476889015977,
+                    "product": 0.05651510440592472,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.18443134290791943,
+                    "product": 0.04128817167851152,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.17378655782464808,
+                    "product": 0.029327736415440255,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.12926209056460863,
+                    "product": 0.027041904984431254,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.08558015026958318,
+                    "product": 0.017780021425306592,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.0822647604374858,
+                    "product": 0.016429103485281885,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.1120472603781012,
+                    "product": 0.015239077557269574,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.07418608211817328,
+                    "product": 0.013360756909918114,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.04459681138947834,
+                    "product": 0.009656590231651286,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.04055987884079369,
+                    "product": 0.007987474491439871,
+                    "query_weight": 0.1969304327262031,
+                    "term": "report"
+                  },
+                  {
+                    "document_weight": 0.040435898682145414,
+                    "product": 0.00793871819007927,
+                    "query_weight": 0.19632847169994103,
+                    "term": "period"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.3076798137069881,
+                "saved_rank": 1,
+                "saved_score": 0.3076798137069881
+              },
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report",
+                  "second"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+                "contributions": [
+                  {
+                    "document_weight": 0.5201632519061778,
+                    "product": 0.1531820348937283,
+                    "query_weight": 0.2944883828920653,
+                    "term": "july"
+                  },
+                  {
+                    "document_weight": 0.2586637961670376,
+                    "product": 0.05411301773248945,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.19123241028962099,
+                    "product": 0.04140773673369758,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.20865649274297102,
+                    "product": 0.035212289702582285,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.06168372625980682,
+                    "product": 0.010770595272612163,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.03954234522420817,
+                    "product": 0.008852243400966813,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.022518150160787134,
+                    "product": 0.0028707404035595856,
+                    "query_weight": 0.12748562306679445,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.30640865813963625,
+                "saved_rank": 2,
+                "saved_score": 0.30640865813963625
+              },
+              {
+                "absent_query_features": [
+                  "28",
+                  "according",
+                  "dollars",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+                "contributions": [
+                  {
+                    "document_weight": 0.3749599319235461,
+                    "product": 0.105415383941544,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.29857720744814087,
+                    "product": 0.06684171359400778,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.18139410350989552,
+                    "product": 0.024670650603064104,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.12010037383624944,
+                    "product": 0.0216298240020325,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.1125377157899124,
+                    "product": 0.01899155209007871,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.07219809385875331,
+                    "product": 0.015633122328220228,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.058220354114117544,
+                    "product": 0.010165855871776647,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.04250763550937286,
+                    "product": 0.005419112398008595,
+                    "query_weight": 0.12748562306679445,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.26876721482873256,
+                "saved_rank": 3,
+                "saved_score": 0.26876721482873267
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "income",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "period",
+                  "report"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+                "contributions": [
+                  {
+                    "document_weight": 0.29042575105330887,
+                    "product": 0.0816496362604372,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.18501072213381328,
+                    "product": 0.04141787581973014,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.17433249714144564,
+                    "product": 0.029419867616968624,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.12378478485327073,
+                    "product": 0.02472107168905155,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.1685988744821239,
+                    "product": 0.022930425211927744,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.11162869940019497,
+                    "product": 0.020104093305272012,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.08947381881996334,
+                    "product": 0.019373851580098397,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.08644543941689468,
+                    "product": 0.01808457026215784,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.04292449740931742,
+                    "product": 0.008917938110695703,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2666193298563392,
+                "saved_rank": 4,
+                "saved_score": 0.26661932985633924
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "period",
+                  "report"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p30:w:e7aea0f024ddc971",
+                "contributions": [
+                  {
+                    "document_weight": 0.17815795558697012,
+                    "product": 0.05008692313895113,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.21092830594633244,
+                    "product": 0.042124512949878144,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.1418655710516654,
+                    "product": 0.03175908151238496,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1521715450724289,
+                    "product": 0.027405774294438946,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.1475346155423071,
+                    "product": 0.025761018814164004,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.09147761279036686,
+                    "product": 0.019807735005347167,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.08838141188970265,
+                    "product": 0.018489579831734465,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.11491646577122304,
+                    "product": 0.015629306139083837,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.07129469103077872,
+                    "product": 0.012031493876992929,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.04388580486468,
+                    "product": 0.009117658105330119,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2522130836683057,
+                "saved_rank": 5,
+                "saved_score": 0.2522130836683057
+              },
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "july",
+                  "month",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:1d2e7a0a5c5d723a",
+                "contributions": [
+                  {
+                    "document_weight": 0.3426703495645451,
+                    "product": 0.0598336687952192,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.1741906869420403,
+                    "product": 0.034787639406278235,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.13685235470978996,
+                    "product": 0.028629804429072658,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.09443106829759897,
+                    "product": 0.02044724955161545,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.07359651867404926,
+                    "product": 0.012419943911567685,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.04530270642248445,
+                    "product": 0.0094120317419264,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.027798804770441787,
+                    "product": 0.003543947946671949,
+                    "query_weight": 0.12748562306679445,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.1690742857823516,
+                "saved_rank": null,
+                "saved_score": null
+              },
+              {
+                "absent_query_features": [
+                  "2024",
+                  "2025",
+                  "28",
+                  "according",
+                  "dollars",
+                  "ended",
+                  "fiscal",
+                  "income",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "nvidia",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:36c0dd703029f51e",
+                "contributions": [],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.0,
+                "saved_rank": null,
+                "saved_score": null
+              }
+            ]
+          },
+          "primary_page_hit": false,
+          "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the three-month period ended July 28, 2024, in millions of dollars?",
+          "query_sha256": "4248a5387d9ad702bb1f199af07165987ce574d05e8043a854f1deb202197a0a",
+          "question_id": "dev-q2-net-income-three-months",
+          "score_gate_has_evidence": true,
+          "supplied_primary_pages": [
+            {
+              "document_id": "nvidia-fy2025-q2",
+              "physical_page": 3
+            }
+          ]
+        },
+        {
+          "candidates": [
+            {
+              "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 31,
+              "rank": 1,
+              "score": 0.3076798137069881,
+              "text_sha256": "8607012172d9c7cef77505c74422fba2eaa01f0b4aa37d9bfe4c7b8e7aacb653"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 2,
+              "rank": 2,
+              "score": 0.30640865813963625,
+              "text_sha256": "b8c2f66615d25df4c425756d07979dbf741dbb608da46fa76feeb917996ebbcb"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 29,
+              "rank": 3,
+              "score": 0.26876721482873267,
+              "text_sha256": "c63bbc8c6573185403a18fb846aa18651284e02f1a9e6a12b3ddb330b5ded383"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 30,
+              "rank": 4,
+              "score": 0.26661932985633924,
+              "text_sha256": "ac2fac95f32215dc303b5128321b1296d368d27bf7d101ced026df7e3fb360a1"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p30:w:e7aea0f024ddc971",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 30,
+              "rank": 5,
+              "score": 0.2522130836683057,
+              "text_sha256": "51809c168d1ffb3c4a6a57009f6f9a1f4c1fd2b0bcaaaed5020e6549c3ae7af8"
+            }
+          ],
+          "posthoc_selected_text_diagnosis": {
+            "oov_analyzed_tokens": [],
+            "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the six-month period ended July 28, 2024, in millions of dollars?",
+            "question_id": "dev-q2-net-income-six-months",
+            "selected_texts": [
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "july",
+                  "month",
+                  "nvidia"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+                "contributions": [
+                  {
+                    "document_weight": 0.23161300345852057,
+                    "product": 0.06511515393173373,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.32366476889015977,
+                    "product": 0.05651510440592472,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.18443134290791943,
+                    "product": 0.04128817167851152,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.17378655782464808,
+                    "product": 0.029327736415440255,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.12926209056460863,
+                    "product": 0.027041904984431254,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.08558015026958318,
+                    "product": 0.017780021425306592,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.0822647604374858,
+                    "product": 0.016429103485281885,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.1120472603781012,
+                    "product": 0.015239077557269574,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.07418608211817328,
+                    "product": 0.013360756909918114,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.04459681138947834,
+                    "product": 0.009656590231651286,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.04055987884079369,
+                    "product": 0.007987474491439871,
+                    "query_weight": 0.1969304327262031,
+                    "term": "report"
+                  },
+                  {
+                    "document_weight": 0.040435898682145414,
+                    "product": 0.00793871819007927,
+                    "query_weight": 0.19632847169994103,
+                    "term": "period"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.3076798137069881,
+                "saved_rank": 1,
+                "saved_score": 0.3076798137069881
+              },
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report",
+                  "second"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+                "contributions": [
+                  {
+                    "document_weight": 0.5201632519061778,
+                    "product": 0.1531820348937283,
+                    "query_weight": 0.2944883828920653,
+                    "term": "july"
+                  },
+                  {
+                    "document_weight": 0.2586637961670376,
+                    "product": 0.05411301773248945,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.19123241028962099,
+                    "product": 0.04140773673369758,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.20865649274297102,
+                    "product": 0.035212289702582285,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.06168372625980682,
+                    "product": 0.010770595272612163,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.03954234522420817,
+                    "product": 0.008852243400966813,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.022518150160787134,
+                    "product": 0.0028707404035595856,
+                    "query_weight": 0.12748562306679445,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.30640865813963625,
+                "saved_rank": 2,
+                "saved_score": 0.30640865813963625
+              },
+              {
+                "absent_query_features": [
+                  "28",
+                  "according",
+                  "dollars",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+                "contributions": [
+                  {
+                    "document_weight": 0.3749599319235461,
+                    "product": 0.105415383941544,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.29857720744814087,
+                    "product": 0.06684171359400778,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.18139410350989552,
+                    "product": 0.024670650603064104,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.12010037383624944,
+                    "product": 0.0216298240020325,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.1125377157899124,
+                    "product": 0.01899155209007871,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.07219809385875331,
+                    "product": 0.015633122328220228,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.058220354114117544,
+                    "product": 0.010165855871776647,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.04250763550937286,
+                    "product": 0.005419112398008595,
+                    "query_weight": 0.12748562306679445,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.26876721482873256,
+                "saved_rank": 3,
+                "saved_score": 0.26876721482873267
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "income",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "period",
+                  "report"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+                "contributions": [
+                  {
+                    "document_weight": 0.29042575105330887,
+                    "product": 0.0816496362604372,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.18501072213381328,
+                    "product": 0.04141787581973014,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.17433249714144564,
+                    "product": 0.029419867616968624,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.12378478485327073,
+                    "product": 0.02472107168905155,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.1685988744821239,
+                    "product": 0.022930425211927744,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.11162869940019497,
+                    "product": 0.020104093305272012,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.08947381881996334,
+                    "product": 0.019373851580098397,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.08644543941689468,
+                    "product": 0.01808457026215784,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.04292449740931742,
+                    "product": 0.008917938110695703,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2666193298563392,
+                "saved_rank": 4,
+                "saved_score": 0.26661932985633924
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "period",
+                  "report"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p30:w:e7aea0f024ddc971",
+                "contributions": [
+                  {
+                    "document_weight": 0.17815795558697012,
+                    "product": 0.05008692313895113,
+                    "query_weight": 0.2811377295722309,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.21092830594633244,
+                    "product": 0.042124512949878144,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.1418655710516654,
+                    "product": 0.03175908151238496,
+                    "query_weight": 0.22386743504397386,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1521715450724289,
+                    "product": 0.027405774294438946,
+                    "query_weight": 0.1800978907153414,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.1475346155423071,
+                    "product": 0.025761018814164004,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.09147761279036686,
+                    "product": 0.019807735005347167,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.08838141188970265,
+                    "product": 0.018489579831734465,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.11491646577122304,
+                    "product": 0.015629306139083837,
+                    "query_weight": 0.13600580242520538,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.07129469103077872,
+                    "product": 0.012031493876992929,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.04388580486468,
+                    "product": 0.009117658105330119,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2522130836683057,
+                "saved_rank": 5,
+                "saved_score": 0.2522130836683057
+              },
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "july",
+                  "month",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:1d2e7a0a5c5d723a",
+                "contributions": [
+                  {
+                    "document_weight": 0.3426703495645451,
+                    "product": 0.0598336687952192,
+                    "query_weight": 0.17460999725028437,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.1741906869420403,
+                    "product": 0.034787639406278235,
+                    "query_weight": 0.19971009941451906,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.13685235470978996,
+                    "product": 0.028629804429072658,
+                    "query_weight": 0.20920213239870966,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.09443106829759897,
+                    "product": 0.02044724955161545,
+                    "query_weight": 0.21653095660398608,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.07359651867404926,
+                    "product": 0.012419943911567685,
+                    "query_weight": 0.16875722025078693,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.04530270642248445,
+                    "product": 0.0094120317419264,
+                    "query_weight": 0.20775870770614843,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.027798804770441787,
+                    "product": 0.003543947946671949,
+                    "query_weight": 0.12748562306679445,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.1690742857823516,
+                "saved_rank": null,
+                "saved_score": null
+              },
+              {
+                "absent_query_features": [
+                  "2024",
+                  "2025",
+                  "28",
+                  "according",
+                  "dollars",
+                  "ended",
+                  "fiscal",
+                  "income",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "nvidia",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:36c0dd703029f51e",
+                "contributions": [],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.0,
+                "saved_rank": null,
+                "saved_score": null
+              }
+            ]
+          },
+          "primary_page_hit": false,
+          "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the six-month period ended July 28, 2024, in millions of dollars?",
+          "query_sha256": "6a9e7a86a6ea73f4628601ab9e540288842a950e4a2c10ccc6cb2d687f6cf158",
+          "question_id": "dev-q2-net-income-six-months",
+          "score_gate_has_evidence": true,
+          "supplied_primary_pages": [
+            {
+              "document_id": "nvidia-fy2025-q2",
+              "physical_page": 3
+            }
+          ]
+        }
+      ],
+      "receipt_sha256": "7ff0acb6e7bc3922c291c5c95522704294dea09596338c2a8a1d65669f26314c",
+      "results_sha256": "2a59b85b05f93e616ab23195aa695de713dcd6dc5c3a22b56d528770d94adab6"
+    },
+    {
+      "backend": "lexical-no-stopwords",
+      "config": {
+        "backend": "lexical-no-stopwords",
+        "device": null,
+        "document_ids": [
+          "nvidia-fy2021-annual",
+          "nvidia-fy2022-annual",
+          "nvidia-fy2023-annual",
+          "nvidia-fy2024-annual",
+          "nvidia-fy2025-annual",
+          "nvidia-fy2025-q1",
+          "nvidia-fy2025-q2",
+          "nvidia-fy2026-annual",
+          "nvidia-fy2027-q1",
+          "nvidia-fy2027-q2"
+        ],
+        "local_files_only": null,
+        "mode": "development",
+        "model_execution_origin": null,
+        "model_name": null,
+        "model_revision": null,
+        "routing_policy": "none",
+        "threshold": 0.01,
+        "top_k": 5
+      },
+      "freeze_sha256": "a7a1fc8f18e4ca42a66d78b6e32ccd85db0a9e034776d88430e59a6658061da3",
+      "questions": [
+        {
+          "candidates": [
+            {
+              "chunk_id": "nvidia-fy2024-annual:p1:w:91bd3fb52e8d05be",
+              "document_id": "nvidia-fy2024-annual",
+              "page_number": 1,
+              "rank": 1,
+              "score": 0.24954323171830528,
+              "text_sha256": "9fa3d37680ee2d04946b331fe2593b8e40638687b53aa5d539537eec77e1388d"
+            },
+            {
+              "chunk_id": "nvidia-fy2023-annual:p1:w:8adb915c2a290861",
+              "document_id": "nvidia-fy2023-annual",
+              "page_number": 1,
+              "rank": 2,
+              "score": 0.24914862777299737,
+              "text_sha256": "0d457fa5fc866338da19a83ddf905a19c7440788bd787bdfee399c1b3e2f27d7"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-annual:p1:w:4f13f1bb76fc962d",
+              "document_id": "nvidia-fy2025-annual",
+              "page_number": 1,
+              "rank": 3,
+              "score": 0.24870626008660404,
+              "text_sha256": "f13f3322a3a1d58d0a43b271c26807243a40fadcfd559c1041377d091999cf23"
+            },
+            {
+              "chunk_id": "nvidia-fy2022-annual:p1:w:2ecad5f07640c203",
+              "document_id": "nvidia-fy2022-annual",
+              "page_number": 1,
+              "rank": 4,
+              "score": 0.24803045229861387,
+              "text_sha256": "20e53dafdacf2b00c6213ba380ed7e87e24bb555ce9d4daa4148e6426243a0d1"
+            },
+            {
+              "chunk_id": "nvidia-fy2024-annual:p170:w:e2b724d0dfc5d9fe",
+              "document_id": "nvidia-fy2024-annual",
+              "page_number": 170,
+              "rank": 5,
+              "score": 0.2479217397321184,
+              "text_sha256": "34828faf736d25c11330a1393cff5fc3cdc129c8c7d8d413b787126e4d47a249"
+            }
+          ],
+          "posthoc_selected_text_diagnosis": {
+            "oov_analyzed_tokens": [
+              "fy2025"
+            ],
+            "query": "What was NVIDIA annual revenue in FY2025?",
+            "question_id": "dev-annual-revenue-fy2025",
+            "selected_texts": [
+              {
+                "absent_query_features": [
+                  "in",
+                  "revenue",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2024-annual:p1:w:91bd3fb52e8d05be",
+                "contributions": [
+                  {
+                    "document_weight": 0.4909404944691568,
+                    "product": 0.20290973882212737,
+                    "query_weight": 0.4133082137409122,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.16642224828025115,
+                    "product": 0.04663349289617796,
+                    "query_weight": 0.2802118910065934,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.24954323171830534,
+                "saved_rank": 1,
+                "saved_score": 0.24954323171830528
+              },
+              {
+                "absent_query_features": [
+                  "in",
+                  "revenue",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2023-annual:p1:w:8adb915c2a290861",
+                "contributions": [
+                  {
+                    "document_weight": 0.49016416783951827,
+                    "product": 0.20258887664955197,
+                    "query_weight": 0.4133082137409122,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.16615908395675416,
+                    "product": 0.046559751123445396,
+                    "query_weight": 0.2802118910065934,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.24914862777299737,
+                "saved_rank": 2,
+                "saved_score": 0.24914862777299737
+              },
+              {
+                "absent_query_features": [
+                  "in",
+                  "revenue",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-annual:p1:w:4f13f1bb76fc962d",
+                "contributions": [
+                  {
+                    "document_weight": 0.4892938729042492,
+                    "product": 0.20222917660442816,
+                    "query_weight": 0.4133082137409122,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.1658640656369657,
+                    "product": 0.046477083482175885,
+                    "query_weight": 0.2802118910065934,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.24870626008660404,
+                "saved_rank": 3,
+                "saved_score": 0.24870626008660404
+              },
+              {
+                "absent_query_features": [
+                  "in",
+                  "revenue",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2022-annual:p1:w:2ecad5f07640c203",
+                "contributions": [
+                  {
+                    "document_weight": 0.4879643180719364,
+                    "product": 0.20167966067161436,
+                    "query_weight": 0.4133082137409122,
+                    "term": "annual"
+                  },
+                  {
+                    "document_weight": 0.16541336436685636,
+                    "product": 0.04635079162699947,
+                    "query_weight": 0.2802118910065934,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2480304522986138,
+                "saved_rank": 4,
+                "saved_score": 0.24803045229861387
+              },
+              {
+                "absent_query_features": [
+                  "annual",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2024-annual:p170:w:e2b724d0dfc5d9fe",
+                "contributions": [
+                  {
+                    "document_weight": 0.4435394682803479,
+                    "product": 0.167359551141517,
+                    "query_weight": 0.37732730255187585,
+                    "term": "revenue"
+                  },
+                  {
+                    "document_weight": 0.1608065576172396,
+                    "product": 0.06049593082761046,
+                    "query_weight": 0.3762031332802119,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.07064490202145368,
+                    "product": 0.011675629562714096,
+                    "query_weight": 0.1652720752471056,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.029943869156071667,
+                    "product": 0.008390628200276848,
+                    "query_weight": 0.2802118910065934,
+                    "term": "nvidia"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2479217397321184,
+                "saved_rank": 5,
+                "saved_score": 0.2479217397321184
+              },
+              {
+                "absent_query_features": [
+                  "annual",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-annual:p144:w:cc95cfb11957fd3b",
+                "contributions": [
+                  {
+                    "document_weight": 0.07316572860840889,
+                    "product": 0.027607427015053542,
+                    "query_weight": 0.37732730255187585,
+                    "term": "revenue"
+                  },
+                  {
+                    "document_weight": 0.027167272327740993,
+                    "product": 0.0076125927524474,
+                    "query_weight": 0.2802118910065934,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.03204711591845594,
+                    "product": 0.005296493353527765,
+                    "query_weight": 0.1652720752471056,
+                    "term": "in"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.040516513121028705,
+                "saved_rank": null,
+                "saved_score": null
+              }
+            ]
+          },
+          "primary_page_hit": false,
+          "query": "What was NVIDIA annual revenue in FY2025?",
+          "query_sha256": "403705164c58beab159099efb9c67e95426ae9a24404bb599d7a0b1260fb4566",
+          "question_id": "dev-annual-revenue-fy2025",
+          "score_gate_has_evidence": true,
+          "supplied_primary_pages": [
+            {
+              "document_id": "nvidia-fy2025-annual",
+              "physical_page": 144
+            }
+          ]
+        },
+        {
+          "candidates": [
+            {
+              "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 2,
+              "rank": 1,
+              "score": 0.30432750309801543,
+              "text_sha256": "b8c2f66615d25df4c425756d07979dbf741dbb608da46fa76feeb917996ebbcb"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 31,
+              "rank": 2,
+              "score": 0.29745541862697733,
+              "text_sha256": "8607012172d9c7cef77505c74422fba2eaa01f0b4aa37d9bfe4c7b8e7aacb653"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 30,
+              "rank": 3,
+              "score": 0.27916129832162456,
+              "text_sha256": "ac2fac95f32215dc303b5128321b1296d368d27bf7d101ced026df7e3fb360a1"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 29,
+              "rank": 4,
+              "score": 0.27190352243191324,
+              "text_sha256": "c63bbc8c6573185403a18fb846aa18651284e02f1a9e6a12b3ddb330b5ded383"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p30:w:e7aea0f024ddc971",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 30,
+              "rank": 5,
+              "score": 0.256875040122592,
+              "text_sha256": "51809c168d1ffb3c4a6a57009f6f9a1f4c1fd2b0bcaaaed5020e6549c3ae7af8"
+            }
+          ],
+          "posthoc_selected_text_diagnosis": {
+            "oov_analyzed_tokens": [],
+            "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the three-month period ended July 28, 2024, in millions of dollars?",
+            "question_id": "dev-q2-net-income-three-months",
+            "selected_texts": [
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "in",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report",
+                  "second",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+                "contributions": [
+                  {
+                    "document_weight": 0.48305834452353236,
+                    "product": 0.12946473837710185,
+                    "query_weight": 0.26801056196389733,
+                    "term": "july"
+                  },
+                  {
+                    "document_weight": 0.24021248080623517,
+                    "product": 0.0457346560802154,
+                    "query_weight": 0.19039250552974712,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.17759119121781258,
+                    "product": 0.03499654386191703,
+                    "query_weight": 0.19706238593216238,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.19377235817628688,
+                    "product": 0.029760342831104274,
+                    "query_weight": 0.1535840463066947,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.1193362995095389,
+                    "product": 0.02633760011130019,
+                    "query_weight": 0.22070066039876615,
+                    "term": "three"
+                  },
+                  {
+                    "document_weight": 0.05728362890287279,
+                    "product": 0.009102975424642792,
+                    "query_weight": 0.1589105927642492,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.036721663348162306,
+                    "product": 0.007481643501809345,
+                    "query_weight": 0.2037392323674182,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.11573386076442732,
+                    "product": 0.00743144388342558,
+                    "query_weight": 0.06421149207622179,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.06950308571331511,
+                    "product": 0.0053603171860227795,
+                    "query_weight": 0.07712344180131664,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.07096258620482263,
+                    "product": 0.004656503566692452,
+                    "query_weight": 0.06561913559988031,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.02091185853391301,
+                    "product": 0.002426261379497017,
+                    "query_weight": 0.11602323033901173,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.023823577766082755,
+                    "product": 0.0015744768942867085,
+                    "query_weight": 0.06608901944729166,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.30432750309801543,
+                "saved_rank": 1,
+                "saved_score": 0.30432750309801543
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "three",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+                "contributions": [
+                  {
+                    "document_weight": 0.21017089852467152,
+                    "product": 0.0537743855070382,
+                    "query_weight": 0.2558602826771744,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.293700760676883,
+                    "product": 0.04667216197447437,
+                    "query_weight": 0.1589105927642492,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.16735718839728753,
+                    "product": 0.03409722509523275,
+                    "query_weight": 0.2037392323674182,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1576978687038929,
+                    "product": 0.02421987676948575,
+                    "query_weight": 0.1535840463066947,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.11729535610467832,
+                    "product": 0.022332156735773625,
+                    "query_weight": 0.19039250552974712,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.07765737160459513,
+                    "product": 0.014683367368680632,
+                    "query_weight": 0.18907886096690646,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.07464891158910962,
+                    "product": 0.013567731795256005,
+                    "query_weight": 0.18175391317072295,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.10167422830001314,
+                    "product": 0.012584966507111335,
+                    "query_weight": 0.12377734965419657,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.18865497179935314,
+                    "product": 0.01237937617609335,
+                    "query_weight": 0.06561913559988031,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.06731813544136292,
+                    "product": 0.011033783218772642,
+                    "query_weight": 0.16390506282491377,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.1450491409654085,
+                    "product": 0.009313821765763106,
+                    "query_weight": 0.06421149207622179,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.040468159304969956,
+                    "product": 0.007974752026920218,
+                    "query_weight": 0.19706238593216238,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.09502707624897008,
+                    "product": 0.007328815184636723,
+                    "query_weight": 0.07712344180131664,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.036804955044538644,
+                    "product": 0.006596337512779725,
+                    "query_weight": 0.17922416981075845,
+                    "term": "report"
+                  },
+                  {
+                    "document_weight": 0.03669245263339053,
+                    "product": 0.006556072843390921,
+                    "query_weight": 0.17867633185754456,
+                    "term": "period"
+                  },
+                  {
+                    "document_weight": 0.08431771661868673,
+                    "product": 0.005770011908058231,
+                    "query_weight": 0.06843178562522251,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.03198825243723728,
+                    "product": 0.004982775438209961,
+                    "query_weight": 0.155768916979333,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.054287396443539214,
+                    "product": 0.0035878007992998953,
+                    "query_weight": 0.06608901944729166,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.29745541862697744,
+                "saved_rank": 2,
+                "saved_score": 0.29745541862697733
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "income",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "period",
+                  "report",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+                "contributions": [
+                  {
+                    "document_weight": 0.2715711085503267,
+                    "product": 0.06948426060064021,
+                    "query_weight": 0.2558602826771744,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.17299969689793007,
+                    "product": 0.03524682544578029,
+                    "query_weight": 0.2037392323674182,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1630147097264764,
+                    "product": 0.025036458727303545,
+                    "query_weight": 0.1535840463066947,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.1157485902071266,
+                    "product": 0.02103775921413968,
+                    "query_weight": 0.18175391317072295,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.15765331785280792,
+                    "product": 0.019513909848011195,
+                    "query_weight": 0.12377734965419657,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.10438168630776017,
+                    "product": 0.01710868685204387,
+                    "query_weight": 0.16390506282491377,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.08366511604099608,
+                    "product": 0.01648724738632992,
+                    "query_weight": 0.19706238593216238,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.08083334114286946,
+                    "product": 0.015390062350531709,
+                    "query_weight": 0.19039250552974712,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.16357039148725117,
+                    "product": 0.010503098896888123,
+                    "query_weight": 0.06421149207622179,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.04685050948521371,
+                    "product": 0.010339938383405323,
+                    "query_weight": 0.22070066039876615,
+                    "term": "three"
+                  },
+                  {
+                    "document_weight": 0.06613349601451857,
+                    "product": 0.010301543050238593,
+                    "query_weight": 0.155768916979333,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.04013780907215164,
+                    "product": 0.007589211221069597,
+                    "query_weight": 0.18907886096690646,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.09750777140835565,
+                    "product": 0.006398375674087021,
+                    "query_weight": 0.06561913559988031,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.08716051911394794,
+                    "product": 0.005964549958988794,
+                    "query_weight": 0.06843178562522251,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.06548729913388357,
+                    "product": 0.005050605903477483,
+                    "query_weight": 0.07712344180131664,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.05611771576739915,
+                    "product": 0.0037087648086892282,
+                    "query_weight": 0.06608901944729166,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.27916129832162456,
+                "saved_rank": 3,
+                "saved_score": 0.27916129832162456
+              },
+              {
+                "absent_query_features": [
+                  "28",
+                  "according",
+                  "dollars",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+                "contributions": [
+                  {
+                    "document_weight": 0.3300070006084115,
+                    "product": 0.08443568446111463,
+                    "query_weight": 0.2558602826771744,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.26278159422134495,
+                    "product": 0.053538920286943195,
+                    "query_weight": 0.2037392323674182,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1596472554287694,
+                    "product": 0.01976071415653962,
+                    "query_weight": 0.12377734965419657,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.10570186509883124,
+                    "product": 0.017325070839734495,
+                    "query_weight": 0.16390506282491377,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.09904587365543714,
+                    "product": 0.01521186604598369,
+                    "query_weight": 0.1535840463066947,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.06354245980829179,
+                    "product": 0.012521828737820513,
+                    "query_weight": 0.19706238593216238,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.07534116746623366,
+                    "product": 0.011735812060173777,
+                    "query_weight": 0.155768916979333,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.16927030561562798,
+                    "product": 0.011107371137225073,
+                    "query_weight": 0.06561913559988031,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.15528671803031227,
+                    "product": 0.009971191864345884,
+                    "query_weight": 0.06421149207622179,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.05124047344737905,
+                    "product": 0.008142654009043777,
+                    "query_weight": 0.1589105927642492,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.03558229232005668,
+                    "product": 0.007853035413538453,
+                    "query_weight": 0.22070066039876615,
+                    "term": "three"
+                  },
+                  {
+                    "document_weight": 0.10655150758817528,
+                    "product": 0.00704188465713316,
+                    "query_weight": 0.06608901944729166,
+                    "term": "to"
+                  },
+                  {
+                    "document_weight": 0.08826289130990686,
+                    "product": 0.006039987256781861,
+                    "query_weight": 0.06843178562522251,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.03741151014574005,
+                    "product": 0.004340604258969471,
+                    "query_weight": 0.11602323033901173,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.037302500762050314,
+                    "product": 0.002876897246565557,
+                    "query_weight": 0.07712344180131664,
+                    "term": "for"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2719035224319131,
+                "saved_rank": 4,
+                "saved_score": 0.27190352243191324
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "period",
+                  "report",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p30:w:e7aea0f024ddc971",
+                "contributions": [
+                  {
+                    "document_weight": 0.16110080525797854,
+                    "product": 0.041219297572826816,
+                    "query_weight": 0.2558602826771744,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.19073366568279512,
+                    "product": 0.03466659011124445,
+                    "query_weight": 0.18175391317072295,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.1282831162914275,
+                    "product": 0.026136303638915677,
+                    "query_weight": 0.2037392323674182,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.13760237856204954,
+                    "product": 0.022553726503070297,
+                    "query_weight": 0.16390506282491377,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.1334093966726584,
+                    "product": 0.021200166305573,
+                    "query_weight": 0.1589105927642492,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.0827193881690652,
+                    "product": 0.016300879995444672,
+                    "query_weight": 0.19706238593216238,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.07991962288946203,
+                    "product": 0.015216097242917203,
+                    "query_weight": 0.19039250552974712,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.10391416488896302,
+                    "product": 0.012862219921485011,
+                    "query_weight": 0.12377734965419657,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.046320923981350695,
+                    "product": 0.010223058512965143,
+                    "query_weight": 0.22070066039876615,
+                    "term": "three"
+                  },
+                  {
+                    "document_weight": 0.06538594083968903,
+                    "product": 0.0101850971902731,
+                    "query_weight": 0.155768916979333,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.06446881419264139,
+                    "product": 0.009901381344300332,
+                    "query_weight": 0.1535840463066947,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.1149003735331547,
+                    "product": 0.007862837729878832,
+                    "query_weight": 0.06843178562522251,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.03968410212050918,
+                    "product": 0.007503424827440272,
+                    "query_weight": 0.18907886096690646,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.09640556989935922,
+                    "product": 0.006326050163809792,
+                    "query_weight": 0.06561913559988031,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.0943375043134162,
+                    "product": 0.006057551910711463,
+                    "query_weight": 0.06421149207622179,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.06474704839404068,
+                    "product": 0.004993515218624828,
+                    "query_weight": 0.07712344180131664,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.0554833762669995,
+                    "product": 0.0036668419331111306,
+                    "query_weight": 0.06608901944729166,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.25687504012259205,
+                "saved_rank": 5,
+                "saved_score": 0.256875040122592
+              },
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "for",
+                  "july",
+                  "month",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second",
+                  "the",
+                  "to",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:1d2e7a0a5c5d723a",
+                "contributions": [
+                  {
+                    "document_weight": 0.3356452673342717,
+                    "product": 0.053337588390604006,
+                    "query_weight": 0.1589105927642492,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.17061960499383355,
+                    "product": 0.03101078087127227,
+                    "query_weight": 0.18175391317072295,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.13404674562670316,
+                    "product": 0.025521495757976687,
+                    "query_weight": 0.19039250552974712,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.0924951376846171,
+                    "product": 0.018227312519254513,
+                    "query_weight": 0.19706238593216238,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.051795115222285776,
+                    "product": 0.011431216134988657,
+                    "query_weight": 0.22070066039876615,
+                    "term": "three"
+                  },
+                  {
+                    "document_weight": 0.07208771700444445,
+                    "product": 0.0110715232665545,
+                    "query_weight": 0.1535840463066947,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.04437395598266286,
+                    "product": 0.008390177053797538,
+                    "query_weight": 0.18907886096690646,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.027228901685264338,
+                    "product": 0.003159185132107729,
+                    "query_weight": 0.11602323033901173,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.03013893682668284,
+                    "product": 0.0019352661032322942,
+                    "query_weight": 0.06421149207622179,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.0160599076365291,
+                    "product": 0.001099008156543833,
+                    "query_weight": 0.06843178562522251,
+                    "term": "in"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.16518355338633203,
+                "saved_rank": null,
+                "saved_score": null
+              },
+              {
+                "absent_query_features": [
+                  "2024",
+                  "2025",
+                  "28",
+                  "according",
+                  "dollars",
+                  "ended",
+                  "fiscal",
+                  "for",
+                  "income",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "nvidia",
+                  "of",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second",
+                  "the",
+                  "three",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:36c0dd703029f51e",
+                "contributions": [
+                  {
+                    "document_weight": 0.03007262490791995,
+                    "product": 0.0020579234208865046,
+                    "query_weight": 0.06843178562522251,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.029043086837676927,
+                    "product": 0.001919429130824611,
+                    "query_weight": 0.06608901944729166,
+                    "term": "to"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.003977352551711116,
+                "saved_rank": null,
+                "saved_score": null
+              }
+            ]
+          },
+          "primary_page_hit": false,
+          "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the three-month period ended July 28, 2024, in millions of dollars?",
+          "query_sha256": "4248a5387d9ad702bb1f199af07165987ce574d05e8043a854f1deb202197a0a",
+          "question_id": "dev-q2-net-income-three-months",
+          "score_gate_has_evidence": true,
+          "supplied_primary_pages": [
+            {
+              "document_id": "nvidia-fy2025-q2",
+              "physical_page": 3
+            }
+          ]
+        },
+        {
+          "candidates": [
+            {
+              "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 2,
+              "rank": 1,
+              "score": 0.32881837250663254,
+              "text_sha256": "b8c2f66615d25df4c425756d07979dbf741dbb608da46fa76feeb917996ebbcb"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 31,
+              "rank": 2,
+              "score": 0.30892222614514814,
+              "text_sha256": "8607012172d9c7cef77505c74422fba2eaa01f0b4aa37d9bfe4c7b8e7aacb653"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 30,
+              "rank": 3,
+              "score": 0.2812081540536435,
+              "text_sha256": "ac2fac95f32215dc303b5128321b1296d368d27bf7d101ced026df7e3fb360a1"
+            },
+            {
+              "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+              "document_id": "nvidia-fy2025-q2",
+              "page_number": 29,
+              "rank": 4,
+              "score": 0.2726319351894335,
+              "text_sha256": "c63bbc8c6573185403a18fb846aa18651284e02f1a9e6a12b3ddb330b5ded383"
+            },
+            {
+              "chunk_id": "nvidia-fy2027-q2:p2:w:b76006097945585e",
+              "document_id": "nvidia-fy2027-q2",
+              "page_number": 2,
+              "rank": 5,
+              "score": 0.27172029335023645,
+              "text_sha256": "dd081b5984d953144d1f8ba85455fddaa93cc13034268dbaff49fe68bd0059f1"
+            }
+          ],
+          "posthoc_selected_text_diagnosis": {
+            "oov_analyzed_tokens": [],
+            "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the six-month period ended July 28, 2024, in millions of dollars?",
+            "question_id": "dev-q2-net-income-six-months",
+            "selected_texts": [
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "in",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report",
+                  "second",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p2:w:f7805e776684bfad",
+                "contributions": [
+                  {
+                    "document_weight": 0.48305834452353236,
+                    "product": 0.12767868983579142,
+                    "query_weight": 0.26431318552571137,
+                    "term": "july"
+                  },
+                  {
+                    "document_weight": 0.19990293108574167,
+                    "product": 0.05466351732484342,
+                    "query_weight": 0.2734503042449004,
+                    "term": "six"
+                  },
+                  {
+                    "document_weight": 0.24021248080623517,
+                    "product": 0.04510371736436619,
+                    "query_weight": 0.1877659196265852,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.17759119121781258,
+                    "product": 0.03451374424482424,
+                    "query_weight": 0.19434378477980768,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.19377235817628688,
+                    "product": 0.029349779942948837,
+                    "query_weight": 0.15146525654731155,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.05728362890287279,
+                    "product": 0.008977394079617316,
+                    "query_weight": 0.1567183199032123,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.036721663348162306,
+                    "product": 0.0073784294635274375,
+                    "query_weight": 0.20092851986500995,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.11573386076442732,
+                    "product": 0.007328922380858901,
+                    "query_weight": 0.06332565363715546,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.06950308571331511,
+                    "product": 0.005286368195656222,
+                    "query_weight": 0.07605947479024636,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.07096258620482263,
+                    "product": 0.004592264133568407,
+                    "query_weight": 0.06471387782166704,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.02091185853391301,
+                    "product": 0.002392789558119167,
+                    "query_weight": 0.11442261596398769,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.023823577766082755,
+                    "product": 0.0015527559825108952,
+                    "query_weight": 0.06517727932206425,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.32881837250663254,
+                "saved_rank": 1,
+                "saved_score": 0.32881837250663254
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p31:w:9c06a237777c2692",
+                "contributions": [
+                  {
+                    "document_weight": 0.21017089852467152,
+                    "product": 0.053032533602043366,
+                    "query_weight": 0.2523305270820736,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.293700760676883,
+                    "product": 0.046028289767576544,
+                    "query_weight": 0.1567183199032123,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.16735718839728753,
+                    "product": 0.0336268321534366,
+                    "query_weight": 0.20092851986500995,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1576978687038929,
+                    "product": 0.023885748140199392,
+                    "query_weight": 0.15146525654731155,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.11729535610467832,
+                    "product": 0.02202407040692272,
+                    "query_weight": 0.1877659196265852,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.05694049072221677,
+                    "product": 0.015570394511844105,
+                    "query_weight": 0.2734503042449004,
+                    "term": "six"
+                  },
+                  {
+                    "document_weight": 0.07765737160459513,
+                    "product": 0.014480800961803347,
+                    "query_weight": 0.18647039762734505,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.07464891158910962,
+                    "product": 0.01338055629182878,
+                    "query_weight": 0.1792465021523615,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.10167422830001314,
+                    "product": 0.012411348876903832,
+                    "query_weight": 0.12206976226346462,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.18865497179935314,
+                    "product": 0.012208594795473381,
+                    "query_weight": 0.06471387782166704,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.06731813544136292,
+                    "product": 0.01088156515020773,
+                    "query_weight": 0.16164388806766722,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.1450491409654085,
+                    "product": 0.009185331661142396,
+                    "query_weight": 0.06332565363715546,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.040468159304969956,
+                    "product": 0.007864735242400053,
+                    "query_weight": 0.19434378477980768,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.09502707624897008,
+                    "product": 0.007227709510349358,
+                    "query_weight": 0.07605947479024636,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.036804955044538644,
+                    "product": 0.006505336834599888,
+                    "query_weight": 0.1767516582136185,
+                    "term": "report"
+                  },
+                  {
+                    "document_weight": 0.03669245263339053,
+                    "product": 0.006465627641975875,
+                    "query_weight": 0.17621137803396889,
+                    "term": "period"
+                  },
+                  {
+                    "document_weight": 0.08431771661868673,
+                    "product": 0.005690410918005531,
+                    "query_weight": 0.06748772554811341,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.03198825243723728,
+                    "product": 0.004914034876767122,
+                    "query_weight": 0.15361998553715084,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.054287396443539214,
+                    "product": 0.003538304801668193,
+                    "query_weight": 0.06517727932206425,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.30892222614514814,
+                "saved_rank": 2,
+                "saved_score": 0.30892222614514814
+              },
+              {
+                "absent_query_features": [
+                  "according",
+                  "dollars",
+                  "income",
+                  "july",
+                  "month",
+                  "nvidia",
+                  "period",
+                  "report",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p30:w:ba2df4181f1ca66c",
+                "contributions": [
+                  {
+                    "document_weight": 0.2715711085503267,
+                    "product": 0.06852568096076696,
+                    "query_weight": 0.2523305270820736,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.17299969689793007,
+                    "product": 0.034760573034796446,
+                    "query_weight": 0.20092851986500995,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1630147097264764,
+                    "product": 0.024691064829706268,
+                    "query_weight": 0.15146525654731155,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.1157485902071266,
+                    "product": 0.020747529923694528,
+                    "query_weight": 0.1792465021523615,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.15765331785280792,
+                    "product": 0.019244703030338685,
+                    "query_weight": 0.12206976226346462,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.10438168630776017,
+                    "product": 0.016872661617845935,
+                    "query_weight": 0.16164388806766722,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.08366511604099608,
+                    "product": 0.01625979530544898,
+                    "query_weight": 0.19434378477980768,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.05886026008502517,
+                    "product": 0.016095356028184103,
+                    "query_weight": 0.2734503042449004,
+                    "term": "six"
+                  },
+                  {
+                    "document_weight": 0.08083334114286946,
+                    "product": 0.01517774663618037,
+                    "query_weight": 0.1877659196265852,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.16357039148725117,
+                    "product": 0.01035820195661559,
+                    "query_weight": 0.06332565363715546,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.06613349601451857,
+                    "product": 0.010159426701271564,
+                    "query_weight": 0.15361998553715084,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.04013780907215164,
+                    "product": 0.007484513217574574,
+                    "query_weight": 0.18647039762734505,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.09750777140835565,
+                    "product": 0.0063101060055833665,
+                    "query_weight": 0.06471387782166704,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.08716051911394794,
+                    "product": 0.005882265192593212,
+                    "query_weight": 0.06748772554811341,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.06548729913388357,
+                    "product": 0.004980929577554939,
+                    "query_weight": 0.07605947479024636,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.05611771576739915,
+                    "product": 0.0036576000354879836,
+                    "query_weight": 0.06517727932206425,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2812081540536435,
+                "saved_rank": 3,
+                "saved_score": 0.2812081540536435
+              },
+              {
+                "absent_query_features": [
+                  "28",
+                  "according",
+                  "dollars",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p29:w:2c8f0a68f7cfe81b",
+                "contributions": [
+                  {
+                    "document_weight": 0.3300070006084115,
+                    "product": 0.08327084040429465,
+                    "query_weight": 0.2523305270820736,
+                    "term": "second"
+                  },
+                  {
+                    "document_weight": 0.26278159422134495,
+                    "product": 0.052800316774662494,
+                    "query_weight": 0.20092851986500995,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.1596472554287694,
+                    "product": 0.019488102516204493,
+                    "query_weight": 0.12206976226346462,
+                    "term": "fiscal"
+                  },
+                  {
+                    "document_weight": 0.10570186509883124,
+                    "product": 0.017086060450579137,
+                    "query_weight": 0.16164388806766722,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.09904587365543714,
+                    "product": 0.015002008663173394,
+                    "query_weight": 0.15146525654731155,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.06354245980829179,
+                    "product": 0.012349082133362239,
+                    "query_weight": 0.19434378477980768,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.04470352624534274,
+                    "product": 0.012224192852608862,
+                    "query_weight": 0.2734503042449004,
+                    "term": "six"
+                  },
+                  {
+                    "document_weight": 0.07534116746623366,
+                    "product": 0.011573909056514875,
+                    "query_weight": 0.15361998553715084,
+                    "term": "was"
+                  },
+                  {
+                    "document_weight": 0.16927030561562798,
+                    "product": 0.01095413787644599,
+                    "query_weight": 0.06471387782166704,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.15528671803031227,
+                    "product": 0.009833632920438179,
+                    "query_weight": 0.06332565363715546,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.05124047344737905,
+                    "product": 0.008030320909718405,
+                    "query_weight": 0.1567183199032123,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.10655150758817528,
+                    "product": 0.006944737372261549,
+                    "query_weight": 0.06517727932206425,
+                    "term": "to"
+                  },
+                  {
+                    "document_weight": 0.08826289130990686,
+                    "product": 0.005956661784805958,
+                    "query_weight": 0.06748772554811341,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.03741151014574005,
+                    "product": 0.004280722858038842,
+                    "query_weight": 0.11442261596398769,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.037302500762050314,
+                    "product": 0.0028372086163243114,
+                    "query_weight": 0.07605947479024636,
+                    "term": "for"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.27263193518943335,
+                "saved_rank": 4,
+                "saved_score": 0.2726319351894335
+              },
+              {
+                "absent_query_features": [
+                  "2024",
+                  "28",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "in",
+                  "millions",
+                  "month",
+                  "net",
+                  "period",
+                  "report",
+                  "second",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2027-q2:p2:w:b76006097945585e",
+                "contributions": [
+                  {
+                    "document_weight": 0.47735928448418535,
+                    "product": 0.1261723531222893,
+                    "query_weight": 0.26431318552571137,
+                    "term": "july"
+                  },
+                  {
+                    "document_weight": 0.19754450209012459,
+                    "product": 0.05401860419845193,
+                    "query_weight": 0.2734503042449004,
+                    "term": "six"
+                  },
+                  {
+                    "document_weight": 0.17549599325118234,
+                    "product": 0.03410655554212636,
+                    "query_weight": 0.19434378477980768,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.11677391061024811,
+                    "product": 0.018875788935906725,
+                    "query_weight": 0.16164388806766722,
+                    "term": "2025"
+                  },
+                  {
+                    "document_weight": 0.05660780403804998,
+                    "product": 0.00887147994225347,
+                    "query_weight": 0.1567183199032123,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.1258052923639099,
+                    "product": 0.007966702369958037,
+                    "query_weight": 0.06332565363715546,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.03628842590068111,
+                    "product": 0.007291379704454946,
+                    "query_weight": 0.20092851986500995,
+                    "term": "quarter"
+                  },
+                  {
+                    "document_weight": 0.08181294189388844,
+                    "product": 0.005294432725952241,
+                    "query_weight": 0.06471387782166704,
+                    "term": "the"
+                  },
+                  {
+                    "document_weight": 0.06868309727322147,
+                    "product": 0.005224000305568627,
+                    "query_weight": 0.07605947479024636,
+                    "term": "for"
+                  },
+                  {
+                    "document_weight": 0.020665143124335202,
+                    "product": 0.0023645597355566473,
+                    "query_weight": 0.11442261596398769,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.023542510268584334,
+                    "product": 0.0015344367677180872,
+                    "query_weight": 0.06517727932206425,
+                    "term": "to"
+                  }
+                ],
+                "kind": "recorded_candidate",
+                "reconstructed_score": 0.2717202933502364,
+                "saved_rank": 5,
+                "saved_score": 0.27172029335023645
+              },
+              {
+                "absent_query_features": [
+                  "2025",
+                  "according",
+                  "dollars",
+                  "fiscal",
+                  "for",
+                  "july",
+                  "month",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second",
+                  "the",
+                  "to",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:1d2e7a0a5c5d723a",
+                "contributions": [
+                  {
+                    "document_weight": 0.3356452673342717,
+                    "product": 0.05260176238009161,
+                    "query_weight": 0.1567183199032123,
+                    "term": "income"
+                  },
+                  {
+                    "document_weight": 0.17061960499383355,
+                    "product": 0.03058296739376225,
+                    "query_weight": 0.1792465021523615,
+                    "term": "net"
+                  },
+                  {
+                    "document_weight": 0.13404674562670316,
+                    "product": 0.025169410465548856,
+                    "query_weight": 0.1877659196265852,
+                    "term": "28"
+                  },
+                  {
+                    "document_weight": 0.0924951376846171,
+                    "product": 0.017975855131357906,
+                    "query_weight": 0.19434378477980768,
+                    "term": "ended"
+                  },
+                  {
+                    "document_weight": 0.06507237566071222,
+                    "product": 0.01779406092236021,
+                    "query_weight": 0.2734503042449004,
+                    "term": "six"
+                  },
+                  {
+                    "document_weight": 0.07208771700444445,
+                    "product": 0.010918784549988172,
+                    "query_weight": 0.15146525654731155,
+                    "term": "2024"
+                  },
+                  {
+                    "document_weight": 0.04437395598266286,
+                    "product": 0.008274429216385451,
+                    "query_weight": 0.18647039762734505,
+                    "term": "millions"
+                  },
+                  {
+                    "document_weight": 0.027228901685264338,
+                    "product": 0.0031156021606541786,
+                    "query_weight": 0.11442261596398769,
+                    "term": "nvidia"
+                  },
+                  {
+                    "document_weight": 0.03013893682668284,
+                    "product": 0.0019085678744786268,
+                    "query_weight": 0.06332565363715546,
+                    "term": "of"
+                  },
+                  {
+                    "document_weight": 0.0160599076365291,
+                    "product": 0.0010838466389021266,
+                    "query_weight": 0.06748772554811341,
+                    "term": "in"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.16942528673352938,
+                "saved_rank": null,
+                "saved_score": null
+              },
+              {
+                "absent_query_features": [
+                  "2024",
+                  "2025",
+                  "28",
+                  "according",
+                  "dollars",
+                  "ended",
+                  "fiscal",
+                  "for",
+                  "income",
+                  "july",
+                  "millions",
+                  "month",
+                  "net",
+                  "nvidia",
+                  "of",
+                  "period",
+                  "quarter",
+                  "report",
+                  "second",
+                  "six",
+                  "the",
+                  "was",
+                  "what"
+                ],
+                "chunk_id": "nvidia-fy2025-q2:p3:w:36c0dd703029f51e",
+                "contributions": [
+                  {
+                    "document_weight": 0.03007262490791995,
+                    "product": 0.0020295330562970612,
+                    "query_weight": 0.06748772554811341,
+                    "term": "in"
+                  },
+                  {
+                    "document_weight": 0.029043086837676927,
+                    "product": 0.0018929493831942369,
+                    "query_weight": 0.06517727932206425,
+                    "term": "to"
+                  }
+                ],
+                "kind": "supplied_primary_anchor_chunk",
+                "reconstructed_score": 0.003922482439491298,
+                "saved_rank": null,
+                "saved_score": null
+              }
+            ]
+          },
+          "primary_page_hit": false,
+          "query": "According to NVIDIA's fiscal 2025 second-quarter report, what was net income for the six-month period ended July 28, 2024, in millions of dollars?",
+          "query_sha256": "6a9e7a86a6ea73f4628601ab9e540288842a950e4a2c10ccc6cb2d687f6cf158",
+          "question_id": "dev-q2-net-income-six-months",
+          "score_gate_has_evidence": true,
+          "supplied_primary_pages": [
+            {
+              "document_id": "nvidia-fy2025-q2",
+              "physical_page": 3
+            }
+          ]
+        }
+      ],
+      "receipt_sha256": "2177093aa99052adc486b7e1f664ca72c02b3e9669f9b8989352a75f95d12732",
+      "results_sha256": "466e9883caa3e26a4c195903f068f7427c072873aa7c593e474ffd19326addd6"
+    }
+  ],
+  "schema_version": 1
+}

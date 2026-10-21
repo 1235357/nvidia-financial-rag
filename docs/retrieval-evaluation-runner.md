@@ -60,6 +60,11 @@ on the same frozen corpus, raw questions, document scope, K and threshold, and
 retain failures. Old run graphs can be inspected with the updated loader;
 packages predating this option cannot load a graph naming the new backend.
 
+The [dated installed comparison](lexical-control-comparison.md) records an actual
+negative result: retaining the period words changed the representation but both
+configurations missed all three supplied primary pages. It includes the fixed
+settings, selected term contributions and the limits of these exposed DEV labels.
+
 Two modes are available:
 
 | Mode | Required registration and reference | Interpretation |
