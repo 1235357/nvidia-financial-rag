@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T03:00:00.000Z" agent="Spartina Forge" version="24.7.17">
+  <diagram id="rag-ingest-ray-10a" name="Heterogeneous Distributed Ingestion with Ray Data">
+    <mxGraphModel dx="1420" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="500" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr_title" value="Scalable Production Ingestion — Heterogeneous Ray Data CPU Parse/Chunk &amp; Stateful GPU Embed Pools" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="24" y="10" width="1372" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_top" value="Ray Data Streaming Execution Pipeline (Backpressure + Fault Tolerance)" style="rounded=1;arcSize=6;fillColor=none;strokeColor=#4B9460;strokeWidth=1.6;dashed=1;dashPattern=8 5;fontColor=#0F172A;fontSize=13;fontStyle=1;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;html=1;container=1;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="24" y="48" width="1372" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="&lt;b&gt;Filings&lt;/b&gt;&lt;br&gt;&lt;b&gt;Bucket&lt;/b&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1E293B;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="44" y="114" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_11" value="Load &amp; Extract" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="214" y="76" width="152" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" value="&lt;b&gt;Page Texts&lt;/b&gt;" style="shape=mxgraph.flowchart.multi-document;docStack=1;stackCount=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1E293B;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="224" y="108" width="132" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_12" value="CPU Chunking" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="418" y="76" width="152" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="chk" value="&lt;b&gt;Text Chunks&lt;/b&gt;" style="rounded=1;arcSize=10;chunkStack=1;stackCount=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1E293B;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="426" y="112" width="136" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_13" value="Stateful GPU Embed" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="676" y="76" width="166" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="emb" value="&lt;b&gt;Embedding&lt;/b&gt;&lt;br&gt;&lt;b&gt;Actors&lt;/b&gt;" style="shape=hexagon;size=18;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4A7EC7;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="684" y="110" width="150" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="pq" value="&lt;b&gt;Parquet&lt;/b&gt;&lt;br&gt;&lt;b&gt;Cache&lt;/b&gt;" style="shape=document;size=0.16;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#C28E2C;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="936" y="114" width="138" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="vdb" value="&lt;b&gt;Vector&lt;/b&gt;&lt;br&gt;&lt;b&gt;Database&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Bulk Upsert&lt;/font&gt;" style="shape=cylinder3;size=14;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#C28E2C;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1218" y="100" width="140" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="repo" target="ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="ext" target="chk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" value="Batch Arrow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="chk" target="emb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="Shards" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="emb" target="pq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_18" value="Index Write" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="pq" target="vdb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="darr_19" value="" style="blockArrow=down;fillColor=#ffffff;strokeColor=#4B9460;strokeWidth=1.6;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="364" y="238" width="32" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="darr_20" value="" style="blockArrow=down;fillColor=#ffffff;strokeColor=#4A7EC7;strokeWidth=1.6;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="744" y="238" width="32" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_cpu" value="CPU Worker Pool (flat_map Parse + Chunk)" style="rounded=1;arcSize=6;fillColor=#f8fcf8;strokeColor=#4B9460;strokeWidth=1.6;dashed=1;dashPattern=8 5;fontColor=#0F172A;fontSize=13;fontStyle=1;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;html=1;container=1;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="24" y="286" width="608" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="cpu1" value="&lt;b&gt;CPU Worker #1&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;PyMuPDF + Split&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4B9460;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="48" y="344" width="164" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cpu2" value="&lt;b&gt;CPU Worker #2&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;UTF-16 Offsets&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4B9460;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="246" y="344" width="164" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cpun" value="&lt;b&gt;CPU Worker #N&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Auto-Scaled&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4B9460;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="444" y="344" width="164" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_gpu" value="GPU Actor Pool (Stateful Micro-Batch Inference)" style="rounded=1;arcSize=6;fillColor=#f6f9fe;strokeColor=#4A7EC7;strokeWidth=1.6;dashed=1;dashPattern=8 5;fontColor=#0F172A;fontSize=13;fontStyle=1;align=left;verticalAlign=top;spacingTop=8;spacingLeft=10;html=1;container=1;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="666" y="286" width="730" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="gpu1" value="&lt;b&gt;GPU Worker #1&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Model Pinned Once&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4A7EC7;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="694" y="344" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="gpu2" value="&lt;b&gt;GPU Worker #2&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;FP16 Vector Batch&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4A7EC7;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="930" y="344" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="gpun" value="&lt;b&gt;GPU Worker #N&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;Zero Cold Reload&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4A7EC7;strokeWidth=1.7;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1166" y="344" width="200" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

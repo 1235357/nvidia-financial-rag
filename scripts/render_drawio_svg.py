@@ -1,4 +1,4 @@
-"""Deterministic stdlib Kunling Geng / Anyscale Semantic Draw.io XML -> SVG compiler (v2).
+"""Deterministic stdlib Kunling Geng / Anyscale Semantic Draw.io XML -> SVG compiler (v3).
 
 Renders Draw.io XML (`mxfile`/`mxGraphModel`) into standalone portable SVG
 with optional embedded pinned Manrope font bytes, exact OFL license metadata,
@@ -6,14 +6,16 @@ and semantic Anyscale / Kunling shapes:
   1. shape=cylinder3 (3D cylinder + top ellipse cap; size=...)
   2. shape=hexagon (6-point encoder / router / pruner)
   3. shape=document (wavy S-bottom document)
-  4. shape=mxgraph.flowchart.multi-document or docStack=1 (3-sheet stacked docs)
-  5. chunkStack=1 (3-card stacked rounded chunks)
+  4. shape=mxgraph.flowchart.multi-document or docStack=1 (stacked docs; stackCount=2..6)
+  5. chunkStack=1 (stacked rounded chunks; stackCount=2..6)
   6. shape=process (double-bar compiled prompt / pipeline step)
   7. ellipse (circle / oval terminal node)
-  8. shape=cloud (smooth cubic-bezier silhouette)
+  8. shape=cloud (smooth cubic-bezier silhouette; precedes ellipse precedence)
   9. rhombus (decision diamond)
  10. blockArrow=down|right|up|left or shape=flexArrow (worker-pool drop arrow)
- 11. <filter id="card-shadow">, 6px Q rounded orthogonal bends, startArrow/endArrow,
+ 11. Recursive parent/group coordinate chains, sourcePoint/targetPoint edges,
+     plainEdgeLabel=1 haloed bare edge labels, shadow=0 flat cards,
+     <filter id="card-shadow">, 6px Q rounded orthogonal bends,
      data-bbox + data-shape attributes, --no-embed-font, and --check validator.
 """
 from __future__ import annotations
@@ -41,14 +43,16 @@ FORBIDDEN_LEAK_RE = re.compile(
 
 CONTAINER_PREFIXES = ("lane", "zone", "pool", "hdr", "ftr")
 CONTAINER_IDS = frozenset(("panel", "tiers", "legend", "title", "hdr_title", "hdr_sub", "ftr_legend"))
+LEGACY_UNMANAGED_STEMS = frozenset(("04-evidence-to-calculation", "two-lifecycles"))
 
 DEFAULT_STEMS = [
+    "nvidia-rag-api-architecture",
     "01-rag-anyscale-architecture",
-    "02-contract-api-flow",
     "03-ranking-vs-threshold",
-    "04-utf16-span-chunking",
-    "05-prompt-budget-verifier",
-    "06-evaluation-taxonomy",
+    "06b-eval-online-vs-batch-ray",
+    "09-structured-data-rag",
+    "10a-heterogeneous-ingestion-ray",
+    "10b-serving-prefix-multilevel-cache",
 ]
 
 
@@ -70,13 +74,20 @@ class _HtmlLiteParser(HTMLParser):
         self.bold_depth = 0
         self.italic_depth = 0
         self.code_depth = 0
-        self.color_stack: list[str] = []
+        self.color_stack: list[tuple[str, str | None]] = []
 
     def _newline(self) -> None:
         self.lines.append([])
 
+    def _active_color(self) -> str | None:
+        for _, col in reversed(self.color_stack):
+            if col:
+                return col
+        return None
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
+        attr_map = dict(attrs)
         if t in ("b", "strong"):
             self.bold_depth += 1
         elif t in ("i", "em"):
@@ -84,9 +95,12 @@ class _HtmlLiteParser(HTMLParser):
         elif t == "code":
             self.code_depth += 1
         elif t == "font":
-            col = dict(attrs).get("color")
-            if col:
-                self.color_stack.append(col.strip())
+            col = attr_map.get("color")
+            self.color_stack.append(("font", col.strip() if col else None))
+        elif t == "span":
+            raw_style = attr_map.get("style") or ""
+            m_col = re.search(r"(?:^|;)\s*color\s*:\s*([^;]+)", raw_style, re.I)
+            self.color_stack.append(("span", m_col.group(1).strip() if m_col else None))
         elif t == "br":
             self._newline()
         elif t in ("div", "p") and self.lines[-1]:
@@ -100,8 +114,11 @@ class _HtmlLiteParser(HTMLParser):
             self.italic_depth -= 1
         elif t == "code" and self.code_depth > 0:
             self.code_depth -= 1
-        elif t == "font" and self.color_stack:
-            self.color_stack.pop()
+        elif t in ("font", "span"):
+            for i in range(len(self.color_stack) - 1, -1, -1):
+                if self.color_stack[i][0] == t:
+                    del self.color_stack[i]
+                    break
         elif t in ("div", "p") and self.lines[-1]:
             self._newline()
 
@@ -130,7 +147,7 @@ class _HtmlLiteParser(HTMLParser):
                     bold=self.bold_depth > 0,
                     italic=self.italic_depth > 0,
                     code=self.code_depth > 0,
-                    color=self.color_stack[-1] if self.color_stack else None,
+                    color=self._active_color(),
                 )
             )
 
@@ -372,26 +389,61 @@ def _anchor_point(box: tuple[float, float, float, float], ax: float, ay: float) 
     return (x + ax * w, y + ay * h)
 
 
+def _auto_anchor(dx: float, dy: float, *, outgoing: bool) -> tuple[float, float]:
+    s = 1.0 if outgoing else -1.0
+    vx, vy = dx * s, dy * s
+    if abs(vx) >= abs(vy):
+        return (1.0, 0.5) if vx >= 0 else (0.0, 0.5)
+    return (0.5, 1.0) if vy >= 0 else (0.5, 0.0)
+
+
 def _resolve_edge_points(
     src_box: tuple[float, float, float, float] | None,
     tgt_box: tuple[float, float, float, float] | None,
     style: dict[str, str],
     waypoints: list[tuple[float, float]],
+    source_pt: tuple[float, float] | None = None,
+    target_pt: tuple[float, float] | None = None,
 ) -> list[tuple[float, float]]:
-    ex = float(style.get("exitX", "0.5"))
-    ey = float(style.get("exitY", "1.0"))
-    nx = float(style.get("entryX", "0.5"))
-    ny = float(style.get("entryY", "0.0"))
+    has_exit = "exitX" in style or "exitY" in style
+    has_entry = "entryX" in style or "entryY" in style
+    src_c = (src_box[0] + src_box[2] / 2.0, src_box[1] + src_box[3] / 2.0) if src_box else source_pt
+    tgt_c = (tgt_box[0] + tgt_box[2] / 2.0, tgt_box[1] + tgt_box[3] / 2.0) if tgt_box else target_pt
 
-    if waypoints and src_box is None and tgt_box is None:
-        return waypoints
+    if has_exit:
+        ex = float(style.get("exitX", "0.5"))
+        ey = float(style.get("exitY", "1.0"))
+    elif src_c is not None and tgt_c is not None:
+        ex, ey = _auto_anchor(tgt_c[0] - src_c[0], tgt_c[1] - src_c[1], outgoing=True)
+    else:
+        ex, ey = 0.5, 1.0
 
-    p0 = _anchor_point(src_box, ex, ey) if src_box else waypoints[0]
-    p1 = _anchor_point(tgt_box, nx, ny) if tgt_box else waypoints[-1]
+    if has_entry:
+        nx = float(style.get("entryX", "0.5"))
+        ny = float(style.get("entryY", "0.0"))
+    elif src_c is not None and tgt_c is not None:
+        nx, ny = _auto_anchor(tgt_c[0] - src_c[0], tgt_c[1] - src_c[1], outgoing=False)
+    else:
+        nx, ny = 0.5, 0.0
+
+    p0 = (
+        _anchor_point(src_box, ex, ey)
+        if src_box is not None
+        else (source_pt if source_pt is not None else (waypoints[0] if waypoints else None))
+    )
+    p1 = (
+        _anchor_point(tgt_box, nx, ny)
+        if tgt_box is not None
+        else (target_pt if target_pt is not None else (waypoints[-1] if waypoints else None))
+    )
+    if p0 is None or p1 is None:
+        return waypoints if len(waypoints) >= 2 else []
 
     if waypoints:
         pts = [p0, *waypoints, p1]
     elif abs(p0[0] - p1[0]) < 1.5 or abs(p0[1] - p1[1]) < 1.5 or style.get("edgeStyle") == "none":
+        pts = [p0, p1]
+    elif src_box is None and tgt_box is None:
         pts = [p0, p1]
     elif ex in (0.0, 1.0) and nx in (0.0, 1.0):
         mid_x = (p0[0] + p1[0]) / 2.0
@@ -489,10 +541,10 @@ def _detect_shape_kind(style: dict[str, str]) -> str:
         return "chunkStack"
     if shape == "process":
         return "process"
-    if "ellipse" in style or shape == "ellipse":
-        return "ellipse"
     if shape == "cloud":
         return "cloud"
+    if "ellipse" in style or shape == "ellipse":
+        return "ellipse"
     if "rhombus" in style or shape == "rhombus":
         return "rhombus"
     return "rect"
@@ -546,16 +598,20 @@ def _render_shape_geometry(
         return (f'<polygon points="{pts}" {stroke_attr}/>', (x + pad, y + 4.0, w - 2.0 * pad, h - 8.0), pad)
 
     if shape_kind == "multi-document":
-        dx = min(7.0, w * 0.055)
-        dy = min(6.0, h * 0.075)
-        sw, sh = w - 2.0 * dx, h - 2.0 * dy
+        try:
+            stack_n = max(2, min(6, int(style.get("stackCount", "3"))))
+        except ValueError:
+            stack_n = 3
+        dx = min(7.0, w * 0.055) if stack_n <= 3 else min(5.5, w * 0.045)
+        dy = min(6.0, h * 0.075) if stack_n <= 3 else min(4.8, h * 0.062)
+        sw, sh = w - (stack_n - 1) * dx, h - (stack_n - 1) * dy
         raw_s = float(style.get("size", "0.17"))
         wave_h = min(max(sh * raw_s if raw_s <= 1.0 else raw_s, 8.0), sh * 0.30)
         paths = [
             f'<path d="{_wavy_document_path(x + i * dx, y + i * dy, sw, sh, wave_h)}" {stroke_attr}/>'
-            for i in (0, 1, 2)
+            for i in range(stack_n)
         ]
-        fx, fy = x + 2.0 * dx, y + 2.0 * dy
+        fx, fy = x + (stack_n - 1) * dx, y + (stack_n - 1) * dy
         return ("".join(paths), (fx + 8.0, fy + 4.0, sw - 16.0, sh - wave_h * 0.85 - 6.0), 8.0)
 
     if shape_kind == "document":
@@ -565,14 +621,18 @@ def _render_shape_geometry(
         return (f'<path d="{d}" {stroke_attr}/>', (x + 8.0, y + 4.0, w - 16.0, h - wave_h * 0.85 - 6.0), 8.0)
 
     if shape_kind == "chunkStack":
-        dx = min(7.0, w * 0.055)
-        dy = min(6.0, h * 0.075)
-        cw, ch = w - 2.0 * dx, h - 2.0 * dy
+        try:
+            stack_n = max(2, min(6, int(style.get("stackCount", "3"))))
+        except ValueError:
+            stack_n = 3
+        dx = min(7.0, w * 0.055) if stack_n <= 3 else min(5.0, w * 0.045)
+        dy = min(6.0, h * 0.075) if stack_n <= 3 else min(4.5, h * 0.060)
+        cw, ch = w - (stack_n - 1) * dx, h - (stack_n - 1) * dy
         rects = [
             f'<rect x="{x + i * dx:.1f}" y="{y + i * dy:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="8.0" {stroke_attr}/>'
-            for i in (0, 1, 2)
+            for i in range(stack_n)
         ]
-        fx, fy = x + 2.0 * dx, y + 2.0 * dy
+        fx, fy = x + (stack_n - 1) * dx, y + (stack_n - 1) * dy
         return ("".join(rects), (fx + 8.0, fy + 4.0, cw - 16.0, ch - 8.0), 8.0)
 
     if shape_kind == "process":
@@ -691,48 +751,109 @@ def render_drawio_to_svg(
     height = int(float(model.attrib.get("pageHeight", "720")))
     bg = model.attrib.get("background", "#ffffff")
 
+    raw_cells: dict[str, ET.Element] = {}
+    all_cells = root.findall(".//mxCell")
+    for cell in all_cells:
+        cid = cell.attrib.get("id", "")
+        if cid:
+            raw_cells[cid] = cell
+
+    origin_memo: dict[str, tuple[float, float]] = {}
+
+    def _cell_world_origin(cid: str | None, visiting: set[str] | None = None) -> tuple[float, float]:
+        if not cid or cid in ("0", "1"):
+            return (0.0, 0.0)
+        if cid in origin_memo:
+            return origin_memo[cid]
+        seen = visiting if visiting is not None else set()
+        if cid in seen or cid not in raw_cells:
+            return (0.0, 0.0)
+        seen.add(cid)
+        c = raw_cells[cid]
+        px, py = _cell_world_origin(c.attrib.get("parent"), seen)
+        geo_c = c.find("mxGeometry")
+        if geo_c is not None and geo_c.attrib.get("relative") != "1":
+            px += float(geo_c.attrib.get("x", "0"))
+            py += float(geo_c.attrib.get("y", "0"))
+        origin_memo[cid] = (px, py)
+        return (px, py)
+
     vertices: list[tuple[str, str, dict[str, str], float, float, float, float]] = []
     vertex_boxes: dict[str, tuple[float, float, float, float]] = {}
-    edges: list[tuple[str, str, str | None, str | None, dict[str, str], list[tuple[float, float]], tuple[float, float] | None]] = []
+    edge_label_children: dict[str, str] = {}
+    edges: list[
+        tuple[
+            str,
+            str,
+            str | None,
+            str | None,
+            dict[str, str],
+            list[tuple[float, float]],
+            tuple[float, float] | None,
+            tuple[float, float] | None,
+            tuple[float, float] | None,
+        ]
+    ] = []
 
-    for cell in root.findall(".//mxCell"):
+    for cell in all_cells:
         cid = cell.attrib.get("id", "")
         style = _parse_style(cell.attrib.get("style", ""))
         val = cell.attrib.get("value", "")
+        parent_id = cell.attrib.get("parent")
         geo = cell.find("mxGeometry")
         if cell.attrib.get("vertex") == "1" and geo is not None:
-            box = (
-                float(geo.attrib["x"]),
-                float(geo.attrib["y"]),
-                float(geo.attrib["width"]),
-                float(geo.attrib["height"]),
-            )
+            if "edgeLabel" in style and parent_id and parent_id in raw_cells and raw_cells[parent_id].attrib.get("edge") == "1":
+                if val:
+                    edge_label_children[parent_id] = val
+                continue
+            ox, oy = _cell_world_origin(parent_id)
+            gx = float(geo.attrib.get("x", "0"))
+            gy = float(geo.attrib.get("y", "0"))
+            gw = float(geo.attrib.get("width", "0"))
+            gh = float(geo.attrib.get("height", "0"))
+            box = (ox + gx, oy + gy, gw, gh)
             vertices.append((cid, val, style, *box))
             vertex_boxes[cid] = box
         elif cell.attrib.get("edge") == "1" and geo is not None:
+            ox, oy = _cell_world_origin(parent_id)
             pts: list[tuple[float, float]] = []
             arr = geo.find("Array[@as='points']")
             if arr is not None:
                 for pt in arr.findall("mxPoint"):
-                    pts.append((float(pt.attrib["x"]), float(pt.attrib["y"])))
+                    pts.append((ox + float(pt.attrib.get("x", "0")), oy + float(pt.attrib.get("y", "0"))))
+            sp_el = geo.find("mxPoint[@as='sourcePoint']")
+            source_pt = (
+                (ox + float(sp_el.attrib.get("x", "0")), oy + float(sp_el.attrib.get("y", "0")))
+                if sp_el is not None
+                else None
+            )
+            tp_el = geo.find("mxPoint[@as='targetPoint']")
+            target_pt = (
+                (ox + float(tp_el.attrib.get("x", "0")), oy + float(tp_el.attrib.get("y", "0")))
+                if tp_el is not None
+                else None
+            )
             offset_el = geo.find("mxPoint[@as='offset']")
             offset = (
                 (float(offset_el.attrib.get("x", "0")), float(offset_el.attrib.get("y", "0")))
                 if offset_el is not None
                 else None
             )
-            edges.append((cid, val, cell.attrib.get("source"), cell.attrib.get("target"), style, pts, offset))
+            edges.append((cid, val, cell.attrib.get("source"), cell.attrib.get("target"), style, pts, offset, source_pt, target_pt))
 
     resolved_edges: list[tuple[str, str, dict[str, str], list[tuple[float, float]], tuple[float, float] | None]] = []
-    for cid, val, src_id, tgt_id, style, waypoints, offset in edges:
+    for cid, val, src_id, tgt_id, style, waypoints, offset, source_pt, target_pt in edges:
+        effective_val = val or edge_label_children.get(cid, "")
         pts = _resolve_edge_points(
             vertex_boxes.get(src_id or ""),
             vertex_boxes.get(tgt_id or ""),
             style,
             waypoints,
+            source_pt=source_pt,
+            target_pt=target_pt,
         )
         if len(pts) >= 2:
-            resolved_edges.append((cid, val, style, pts, offset))
+            resolved_edges.append((cid, effective_val, style, pts, offset))
 
     edge_colors = sorted({s.get("strokeColor", "#333333") for _, _, s, _, _ in resolved_edges} | {"#333333", "#666666", "#b85450"})
     defs_lines = []
@@ -785,7 +906,15 @@ def render_drawio_to_svg(
         dash_pat = style.get("dashPattern", "8 4").strip()
         is_dashed = style.get("dashed") == "1"
         dash_attr = f' stroke-dasharray="{escape(dash_pat)}"' if is_dashed else ""
-        is_container = _is_container(cid, style)
+        is_group_frame = (
+            ("group" in style)
+            and style.get("fillColor", "none") == "none"
+            and style.get("strokeColor", "none") == "none"
+            and not val.strip()
+        )
+        if is_group_frame or w <= 0.0 or h <= 0.0:
+            continue
+        is_container = _is_container(cid, style) or ("group" in style)
 
         # Text-only annotations / headers / titles / legends
         if "text" in style:
@@ -832,7 +961,12 @@ def render_drawio_to_svg(
         geom_svg, text_box, min_pad_x = _render_shape_geometry(
             shape_kind, style, x, y, w, h, fill, stroke, stroke_w, dash_attr
         )
-        apply_shadow = (not is_container) and fill != "none" and shape_kind != "flexArrow"
+        apply_shadow = (
+            (not is_container)
+            and fill != "none"
+            and shape_kind != "flexArrow"
+            and style.get("shadow", "1") != "0"
+        )
         if apply_shadow:
             geom_svg = f'<g filter="url(#card-shadow)">{geom_svg}</g>'
 
@@ -914,10 +1048,13 @@ def render_drawio_to_svg(
                 my += offset[1]
 
             efont = float(style.get("fontSize", "11"))
-            max_line_w = max(_estimate_line_width(line, efont) for line in lines)
-            lbl_w = max(62.0, max_line_w + 18.0)
+            is_plain = style.get("plainEdgeLabel") == "1" or style.get("labelBackgroundColor") == "none"
+            is_ebold = style.get("fontStyle") == "1"
+            efont_col = style.get("fontColor", "#1E293B" if is_plain else "#1a2e1f")
+            max_line_w = max(_estimate_line_width(line, efont, base_bold=is_ebold) for line in lines)
+            lbl_w = max(42.0 if is_plain else 62.0, max_line_w + (10.0 if is_plain else 18.0))
             line_h = efont * 1.34
-            lbl_h = max(22.0, len(lines) * line_h + 10.0)
+            lbl_h = max(18.0 if is_plain else 22.0, len(lines) * line_h + (4.0 if is_plain else 10.0))
 
             has_offset = offset is not None and (abs(offset[0]) > 0.5 or abs(offset[1]) > 0.5)
             cx, cy = _choose_edge_pill(
@@ -943,16 +1080,29 @@ def render_drawio_to_svg(
                     )
 
             t_start_y = cy - (len(lines) * line_h) / 2.0 + efont * 0.88
+            ebold_attr = ' font-weight="700"' if is_ebold else ""
             text_els = [
                 f'<text x="{cx:.1f}" y="{t_start_y + idx * line_h:.1f}" text-anchor="middle" '
-                f'font-size="{efont:.0f}" fill="#1a2e1f">{_render_tspans(line, "#1a2e1f")}</text>'
+                f'font-size="{efont:.0f}"{ebold_attr} fill="{escape(efont_col)}">'
+                f'{_render_tspans(line, efont_col, base_bold=is_ebold)}</text>'
                 for idx, line in enumerate(lines)
             ]
-            pill_svg = (
-                f'<rect x="{px0:.1f}" y="{py0:.1f}" '
-                f'width="{lbl_w:.1f}" height="{lbl_h:.1f}" rx="4" fill="#faf7f0" '
-                f'stroke="#cfc8b8" stroke-width="1"/>' + "".join(text_els)
-            )
+            if is_plain:
+                cut_w = max_line_w + 8.0
+                cut_h = len(lines) * line_h + 4.0
+                cut_x = cx - cut_w / 2.0
+                cut_y = cy - cut_h / 2.0
+                pill_svg = (
+                    f'<rect x="{cut_x:.1f}" y="{cut_y:.1f}" '
+                    f'width="{cut_w:.1f}" height="{cut_h:.1f}" rx="3" fill="{escape(bg)}" '
+                    f'stroke="none"/>' + "".join(text_els)
+                )
+            else:
+                pill_svg = (
+                    f'<rect x="{px0:.1f}" y="{py0:.1f}" '
+                    f'width="{lbl_w:.1f}" height="{lbl_h:.1f}" rx="4" fill="#faf7f0" '
+                    f'stroke="#cfc8b8" stroke-width="1"/>' + "".join(text_els)
+                )
 
         if style.get("shape") == "flexArrow":
             flex_poly = _render_flex_edge(
@@ -1054,7 +1204,7 @@ def compile_directory(
     targets = (
         [figures_dir / f"{stem}.drawio" for stem in names]
         if names
-        else sorted(figures_dir.glob("*.drawio"))
+        else [p for p in sorted(figures_dir.glob("*.drawio")) if p.stem not in LEGACY_UNMANAGED_STEMS]
     )
     outputs: list[Path] = []
     all_errors: list[str] = []

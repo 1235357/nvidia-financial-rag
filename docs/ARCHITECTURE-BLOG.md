@@ -30,14 +30,60 @@ Unlike opaque RAG wrappers that blur retrieval confidence, generation errors, an
 
 ---
 
-## 3. Running Package Tests & Diagram Regeneration
+## 3. End-to-End Pipeline, Threshold Gating & Structured Statement Selection
+
+### 3.1 Two-Phase Ingestion & Shared Index Boundary
+
+![End-to-End Anyscale RAG Architecture](figures/01-rag-anyscale-architecture.svg)
+
+*Figure: Offline corpus ingestion and cryptographic closure feeding the shared immutable vector store, paired with bounded online cosine retrieval and guarded refusal ([editable .drawio](figures/01-rag-anyscale-architecture.drawio)).*
+
+### 3.2 Cosine Ranking vs. Similarity & Period Verification (`0.78` Gate)
+
+![Cosine Ranking vs. Threshold & Period Decoy Rejection](figures/03-ranking-vs-threshold.svg)
+
+*Figure: High semantic similarity (`>= 0.78`) does not guarantee period or financial-cell validity — quarter/duration matching and unit checks isolate `FY25` decoys ([editable .drawio](figures/03-ranking-vs-threshold.drawio)).*
+
+### 3.3 Hybrid Routing Across Prose, Metadata Filters & Structured Tables
+
+![Structured Data RAG — Metadata, Table & SQL Routing](figures/09-structured-data-rag.svg)
+
+*Figure: Intent routing across narrative vector retrieval, fiscal period metadata filters, and `ReportCatalog` deterministic statement-cell selection before arithmetic verification ([editable .drawio](figures/09-structured-data-rag.drawio)).*
+
+---
+
+## 4. Offline Batch Evaluation & Production Scaling Blueprints
+
+While the released `nvidia-financial-rag` package runs cleanly on a single-host CPU/GPU (`nvidia-rag-evaluate` and `nvidia-rag-serve-corpus`), scaling corpus indexing and model-graded evaluation across multi-document enterprise workloads follows Anyscale's heterogeneous Ray Data & KV-prefix architecture:
+
+### 4.1 Batch Ray Data CPU Metrics vs. Ray Data LLM Judge Pools
+
+![Online Request Serving vs. Offline Batch Ray Data Evaluation](figures/06b-eval-online-vs-batch-ray.svg)
+
+*Figure: Blueprint separating latency-bounded online serving from offline batch CPU metric scoring (`Recall@K`, `MRR`, schema checks) and asynchronous GPU judge pools ([editable .drawio](figures/06b-eval-online-vs-batch-ray.drawio)).*
+
+### 4.2 Heterogeneous CPU Parsing + Stateful GPU Embedding Actors
+
+![Heterogeneous Distributed Ingestion with Ray Data](figures/10a-heterogeneous-ingestion-ray.svg)
+
+*Figure: Scaling PDF parsing and UTF-16 chunking horizontally on stateless CPU actors while streaming Arrow batches to pinned GPU embedding actors ([editable .drawio](figures/10a-heterogeneous-ingestion-ray.drawio)).*
+
+### 4.3 Prefix-Cache Affinity Routing & Multi-Level Cache Tiers
+
+![Prefix-Affinity Routing & Multi-Level Cache](figures/10b-serving-prefix-multilevel-cache.svg)
+
+*Figure: Affinity routing by shared system-prompt and document prefix keys alongside multi-level L1/L2/L3 caches and version-driven invalidation ([editable .drawio](figures/10b-serving-prefix-multilevel-cache.drawio)).*
+
+---
+
+## 5. Running Package Tests & Diagram Regeneration
 
 Core Python package tests (PDF extraction, period routing, statement fields, lexical controls, index integrity, and evaluation budgets) run directly under `pytest`; optional FastAPI integration suites require installing `.[dev,api]`:
 
 ```bash
 # Full dev + API suite (with fastapi + httpx installed)
-python -m pytest -q
+python -m pytest -o addopts= -q tests
 
-# Recompile architecture SVG with strict geometry checks
-python scripts/render_drawio_svg.py --no-embed-font --check
+# Recompile all architecture SVGs with strict geometry checks
+python scripts/render_drawio_svg.py --all --no-embed-font --check
 ```

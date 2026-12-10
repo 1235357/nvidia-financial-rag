@@ -6,6 +6,18 @@ An evidence-first Python library and authenticated FastAPI adapter for financial
 
 > Editable diagram source: [`docs/figures/nvidia-rag-api-architecture.drawio`](docs/figures/nvidia-rag-api-architecture.drawio) · Full architectural deep-dive: [`docs/ARCHITECTURE-BLOG.md`](docs/ARCHITECTURE-BLOG.md)
 
+### Architecture Diagrams (`docs/figures/`)
+
+| Topic | Diagram (SVG) | Editable Source | Scope |
+| --- | --- | --- | --- |
+| API Boundary & Provenance | [`nvidia-rag-api-architecture.svg`](docs/figures/nvidia-rag-api-architecture.svg) | [`.drawio`](docs/figures/nvidia-rag-api-architecture.drawio) | Implemented FastAPI envelopes & `_CorpusClosure` |
+| End-to-End Two-Phase RAG | [`01-rag-anyscale-architecture.svg`](docs/figures/01-rag-anyscale-architecture.svg) | [`.drawio`](docs/figures/01-rag-anyscale-architecture.drawio) | Offline ingestion -> shared vector store -> guarded serving |
+| Threshold & Period Gate | [`03-ranking-vs-threshold.svg`](docs/figures/03-ranking-vs-threshold.svg) | [`.drawio`](docs/figures/03-ranking-vs-threshold.drawio) | `0.78` cosine gate & fiscal period decoy rejection |
+| Structured Table Routing | [`09-structured-data-rag.svg`](docs/figures/09-structured-data-rag.svg) | [`.drawio`](docs/figures/09-structured-data-rag.drawio) | Vector vs. metadata filter vs. `ReportCatalog` cells |
+| Batch Ray Evaluation Blueprint | [`06b-eval-online-vs-batch-ray.svg`](docs/figures/06b-eval-online-vs-batch-ray.svg) | [`.drawio`](docs/figures/06b-eval-online-vs-batch-ray.drawio) | Decoupled online traffic vs. offline CPU/GPU eval workers |
+| Heterogeneous Ray Ingestion | [`10a-heterogeneous-ingestion-ray.svg`](docs/figures/10a-heterogeneous-ingestion-ray.svg) | [`.drawio`](docs/figures/10a-heterogeneous-ingestion-ray.drawio) | CPU parse/chunk actors -> GPU embed scaling blueprint |
+| Prefix-Affinity & Multi-Level Cache | [`10b-serving-prefix-multilevel-cache.svg`](docs/figures/10b-serving-prefix-multilevel-cache.svg) | [`.drawio`](docs/figures/10b-serving-prefix-multilevel-cache.drawio) | KV prefix routing & L1-L3 invalidation blueprint |
+
 This is an independent development project licensed under **AGPL-3.0-or-later**. Review [LICENSE](LICENSE) and [third-party and data rights](THIRD_PARTY.md) before integration. The mandatory PyMuPDF/MuPDF dependency has AGPL/commercial terms; this release does not promise unrestricted proprietary relicensing of the combined runtime.
 
 The [ten-report corpus guide](docs/ten-report-corpus-20261012.md) records 3,240 source-linked chunks, a pinned BGE passage matrix and 24 exposed development queries. Its [issuer source registry](corpus/sources-ten-reports.json) and [runtime metadata](docs/acceptance/local-ten-report-runtime-20261012.json) preserve exact provenance. Financial readiness failed: global retrieval accepts unrelated annual-report passages and the current similarity threshold rejects some correct statement pages. Use these recorded cases to reproduce and improve retrieval; they are not an accuracy claim.
