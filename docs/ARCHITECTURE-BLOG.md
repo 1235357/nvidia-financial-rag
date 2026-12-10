@@ -38,17 +38,31 @@ Unlike opaque RAG wrappers that blur retrieval confidence, generation errors, an
 
 *Figure: Offline corpus ingestion and cryptographic closure feeding the shared immutable vector store, paired with bounded online cosine retrieval and guarded refusal ([editable .drawio](figures/01-rag-anyscale-architecture.drawio)).*
 
-### 3.2 Cosine Ranking vs. Similarity & Period Verification (`0.78` Gate)
+![Anyscale RAG Quickstart End-to-End Flow](figures/01c-anyscale-quickstart-e2e.svg)
+
+*Figure: Compact two-stage quickstart topology showing document parsing, 5-card chunking, shared vector index lookup, and prompt-grounded response ([editable .drawio](figures/01c-anyscale-quickstart-e2e.drawio)).*
+
+### 3.2 Cosine Ranking, Two-Stage Reranking & Period Verification (`0.78` Gate)
 
 ![Cosine Ranking vs. Threshold & Period Decoy Rejection](figures/03-ranking-vs-threshold.svg)
 
 *Figure: High semantic similarity (`>= 0.78`) does not guarantee period or financial-cell validity — quarter/duration matching and unit checks isolate `FY25` decoys ([editable .drawio](figures/03-ranking-vs-threshold.drawio)).*
+
+![Two-Stage Bi-Encoder Recall to Cross-Encoder Reranking](figures/03d-biencoder-to-crossencoder-rerank.svg)
+
+*Figure: Separating fast offline bi-encoder vector recall (`Top-50`) from token-level cross-encoder scoring (`Top-5`) prevents precision dilution without indexing bottlenecks ([editable .drawio](figures/03d-biencoder-to-crossencoder-rerank.drawio)).*
 
 ### 3.3 Hybrid Routing Across Prose, Metadata Filters & Structured Tables
 
 ![Structured Data RAG — Metadata, Table & SQL Routing](figures/09-structured-data-rag.svg)
 
 *Figure: Intent routing across narrative vector retrieval, fiscal period metadata filters, and `ReportCatalog` deterministic statement-cell selection before arithmetic verification ([editable .drawio](figures/09-structured-data-rag.drawio)).*
+
+### 3.4 RAG Triad & Evaluation Metrics Calibration
+
+![RAG Triad — Context Relevance, Groundedness and Answer Relevance](figures/06c-rag-triad-metrics.svg)
+
+*Figure: Decoupled retrieval (`Recall@K`, `Precision@K`, `MRR`) paired with Context Relevance, Groundedness/Faithfulness, and Answer Relevance triad checks ([editable .drawio](figures/06c-rag-triad-metrics.drawio)).*
 
 ---
 

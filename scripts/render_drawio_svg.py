@@ -1,4 +1,4 @@
-"""Deterministic stdlib Kunling Geng / Anyscale Semantic Draw.io XML -> SVG compiler (v3).
+"""Deterministic stdlib Kunling Geng / Anyscale Semantic Draw.io XML -> SVG compiler (v4).
 
 Renders Draw.io XML (`mxfile`/`mxGraphModel`) into standalone portable SVG
 with optional embedded pinned Manrope font bytes, exact OFL license metadata,
@@ -13,10 +13,11 @@ and semantic Anyscale / Kunling shapes:
   8. shape=cloud (smooth cubic-bezier silhouette; precedes ellipse precedence)
   9. rhombus (decision diamond)
  10. blockArrow=down|right|up|left or shape=flexArrow (worker-pool drop arrow)
- 11. Recursive parent/group coordinate chains, sourcePoint/targetPoint edges,
-     plainEdgeLabel=1 haloed bare edge labels, shadow=0 flat cards,
-     <filter id="card-shadow">, 6px Q rounded orthogonal bends,
-     data-bbox + data-shape attributes, --no-embed-font, and --check validator.
+ 11. Borderless canvasBorder=0 option, per-span font-size hierarchy (15-17px bold
+     titles + 12.5-13.5px sublabels), recursive parent/group coordinate chains,
+     sourcePoint/targetPoint edges, plainEdgeLabel=1 solid cutout labels,
+     shadow=0 flat cards, <filter id="card-shadow">, 8px Q rounded corners,
+     scoped V4_COMPACT_STEMS readability checks, and --no-embed-font/--check CLI.
 """
 from __future__ import annotations
 
@@ -48,12 +49,16 @@ LEGACY_UNMANAGED_STEMS = frozenset(("04-evidence-to-calculation", "two-lifecycle
 DEFAULT_STEMS = [
     "nvidia-rag-api-architecture",
     "01-rag-anyscale-architecture",
+    "01c-anyscale-quickstart-e2e",
     "03-ranking-vs-threshold",
+    "03d-biencoder-to-crossencoder-rerank",
     "06b-eval-online-vs-batch-ray",
+    "06c-rag-triad-metrics",
     "09-structured-data-rag",
     "10a-heterogeneous-ingestion-ray",
     "10b-serving-prefix-multilevel-cache",
 ]
+V4_COMPACT_STEMS = frozenset(s for s in DEFAULT_STEMS if s != 'nvidia-rag-api-architecture')
 
 
 @dataclass(frozen=True)
@@ -63,6 +68,7 @@ class TextSpan:
     italic: bool = False
     code: bool = False
     color: str | None = None
+    font_size: float | None = None
 
 
 class _HtmlLiteParser(HTMLParser):
@@ -74,15 +80,21 @@ class _HtmlLiteParser(HTMLParser):
         self.bold_depth = 0
         self.italic_depth = 0
         self.code_depth = 0
-        self.color_stack: list[tuple[str, str | None]] = []
+        self.style_stack: list[tuple[str, str | None, float | None]] = []
 
     def _newline(self) -> None:
         self.lines.append([])
 
     def _active_color(self) -> str | None:
-        for _, col in reversed(self.color_stack):
+        for _, col, _ in reversed(self.style_stack):
             if col:
                 return col
+        return None
+
+    def _active_size(self) -> float | None:
+        for _, _, sz in reversed(self.style_stack):
+            if sz is not None:
+                return sz
         return None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -96,11 +108,15 @@ class _HtmlLiteParser(HTMLParser):
             self.code_depth += 1
         elif t == "font":
             col = attr_map.get("color")
-            self.color_stack.append(("font", col.strip() if col else None))
+            raw_sz = attr_map.get("data-size")
+            sz = float(raw_sz) if raw_sz and re.fullmatch(r"\d+(?:\.\d+)?", raw_sz.strip()) else None
+            self.style_stack.append(("font", col.strip() if col else None, sz))
         elif t == "span":
             raw_style = attr_map.get("style") or ""
             m_col = re.search(r"(?:^|;)\s*color\s*:\s*([^;]+)", raw_style, re.I)
-            self.color_stack.append(("span", m_col.group(1).strip() if m_col else None))
+            m_sz = re.search(r"(?:^|;)\s*font-size\s*:\s*(\d+(?:\.\d+)?)\s*(?:px)?", raw_style, re.I)
+            sz = float(m_sz.group(1)) if m_sz else None
+            self.style_stack.append(("span", m_col.group(1).strip() if m_col else None, sz))
         elif t == "br":
             self._newline()
         elif t in ("div", "p") and self.lines[-1]:
@@ -115,9 +131,9 @@ class _HtmlLiteParser(HTMLParser):
         elif t == "code" and self.code_depth > 0:
             self.code_depth -= 1
         elif t in ("font", "span"):
-            for i in range(len(self.color_stack) - 1, -1, -1):
-                if self.color_stack[i][0] == t:
-                    del self.color_stack[i]
+            for i in range(len(self.style_stack) - 1, -1, -1):
+                if self.style_stack[i][0] == t:
+                    del self.style_stack[i]
                     break
         elif t in ("div", "p") and self.lines[-1]:
             self._newline()
@@ -148,6 +164,7 @@ class _HtmlLiteParser(HTMLParser):
                     italic=self.italic_depth > 0,
                     code=self.code_depth > 0,
                     color=self._active_color(),
+                    font_size=self._active_size(),
                 )
             )
 
@@ -192,8 +209,9 @@ def _estimate_line_width(line: list[TextSpan], font_size: float, base_bold: bool
     total = 0.0
     for span in line:
         is_b = base_bold or span.bold
+        span_fs = span.font_size if span.font_size is not None else font_size
         for ch in span.text:
-            total += _estimate_char_factor(ch, is_b, span.code) * font_size
+            total += _estimate_char_factor(ch, is_b, span.code) * span_fs
     return total
 
 
@@ -351,6 +369,7 @@ def _render_tspans(
     line: list[TextSpan],
     default_color: str,
     base_bold: bool = False,
+    base_fsize: float | None = None,
 ) -> str:
     if not line:
         return "&#160;"
@@ -369,6 +388,8 @@ def _render_tspans(
             attrs.append(f'fill="{escape(span.color)}"')
         elif span.code and not base_bold:
             attrs.append(f'fill="{escape(default_color)}"')
+        if span.font_size is not None and (base_fsize is None or abs(span.font_size - base_fsize) > 0.2):
+            attrs.append(f'font-size="{span.font_size:.1f}"'.replace(".0", ""))
         attr_str = (" " + " ".join(attrs)) if attrs else ""
         sub_parts = re.split(r"([\u2460-\u2473])", span.text)
         for sub in sub_parts:
@@ -750,6 +771,10 @@ def render_drawio_to_svg(
     width = int(float(model.attrib.get("pageWidth", "1440")))
     height = int(float(model.attrib.get("pageHeight", "720")))
     bg = model.attrib.get("background", "#ffffff")
+    canvas_border = model.attrib.get("canvasBorder", "1") != "0"
+    is_v4_compact = drawio_path.stem in V4_COMPACT_STEMS
+    if overflow_warnings is not None and is_v4_compact and width > 1040:
+        overflow_warnings.append(f"canvas width {width}px exceeds v4 compact limit (<= 1040px)")
 
     raw_cells: dict[str, ET.Element] = {}
     all_cells = root.findall(".//mxCell")
@@ -914,6 +939,14 @@ def render_drawio_to_svg(
         )
         if is_group_frame or w <= 0.0 or h <= 0.0:
             continue
+        if (
+            not canvas_border
+            and cid in ("canvas_border", "frame", "outer_frame")
+            and w >= width * 0.90
+            and h >= height * 0.90
+            and not val.strip()
+        ):
+            continue
         is_container = _is_container(cid, style) or ("group" in style)
 
         # Text-only annotations / headers / titles / legends
@@ -979,40 +1012,60 @@ def render_drawio_to_svg(
             pad_top = float(style.get("spacingTop", "4"))
             anchor = "start" if align == "left" else "end" if align == "right" else "middle"
             tx = tx_b if anchor == "start" else (tx_b + tw_b if anchor == "end" else tx_b + tw_b / 2.0)
-            line_h = fsize * 1.35
-            total_h = len(lines) * line_h
+
+            line_sizes = [
+                max((span.font_size if span.font_size is not None else fsize) for span in line)
+                if line
+                else fsize
+                for line in lines
+            ]
+            line_heights = [lfs * 1.32 for lfs in line_sizes]
+            total_h = sum(line_heights)
             if valign == "top":
-                start_y = ty_b + pad_top + fsize * 0.92
+                cur_top = ty_b + pad_top
             else:
-                start_y = ty_b + (th_b - total_h) / 2.0 + fsize * 0.86
+                cur_top = ty_b + (th_b - total_h) / 2.0
 
             if overflow_warnings is not None and not is_container and shape_kind != "flexArrow":
+                if is_v4_compact and fsize < 12.5:
+                    overflow_warnings.append(
+                        f"{cid} ({shape_kind}): primary fontSize {fsize:.1f}px below 12.5px compact minimum"
+                    )
                 if total_h > th_b * 1.12:
                     overflow_warnings.append(
                         f"{cid} ({shape_kind}): text height {total_h:.1f}px exceeds usable height {th_b:.1f}px"
                     )
+                acc_y = cur_top
                 for idx, line in enumerate(lines):
+                    lfs = line_sizes[idx]
+                    lh = line_heights[idx]
                     est_w = _estimate_line_width(line, fsize, base_bold=is_bold)
                     avail_w = tw_b
                     if shape_kind == "rhombus":
-                        line_cy = start_y + idx * line_h - fsize * 0.35
+                        line_cy = acc_y + lh / 2.0
                         dy_frac = abs(line_cy - (y + h / 2.0)) / max(1.0, h / 2.0)
                         avail_w = max(w * 0.25, w * (1.0 - dy_frac) - 16.0)
                     elif shape_kind == "ellipse":
-                        line_cy = start_y + idx * line_h - fsize * 0.35
+                        line_cy = acc_y + lh / 2.0
                         dy_frac = min(0.95, abs(line_cy - (y + h / 2.0)) / max(1.0, h / 2.0))
                         avail_w = max(w * 0.25, w * math.sqrt(max(0.1, 1.0 - dy_frac * dy_frac)) - 12.0)
                     if est_w > avail_w * 1.08:
                         overflow_warnings.append(
                             f"{cid} ({shape_kind}): line overflow ({est_w:.1f}px > {avail_w:.1f}px): {_line_plain_text(line)[:48]!r}"
                         )
+                    acc_y += lh
 
+            acc_y = cur_top
             for idx, line in enumerate(lines):
+                lfs = line_sizes[idx]
+                lh = line_heights[idx]
+                y_base = acc_y + lfs * 0.90
                 text_nodes.append(
-                    f'<text x="{tx:.1f}" y="{start_y + idx * line_h:.1f}" text-anchor="{anchor}" '
+                    f'<text x="{tx:.1f}" y="{y_base:.1f}" text-anchor="{anchor}" '
                     f'font-size="{fsize:.0f}"{" font-weight=\"700\"" if is_bold else ""} fill="{escape(ink)}">'
-                    f'{_render_tspans(line, ink, base_bold=is_bold)}</text>'
+                    f'{_render_tspans(line, ink, base_bold=is_bold, base_fsize=fsize)}</text>'
                 )
+                acc_y += lh
 
         bbox_attrs = (
             f' data-shape="{escape(shape_kind)}" data-bbox="{x:.1f},{y:.1f},{w:.1f},{h:.1f}"'
@@ -1120,7 +1173,7 @@ def render_drawio_to_svg(
         end_arrow = style.get("endArrow", "classic")
         m_start = f' marker-start="url(#arrow-start-{_color_id(col)})"' if start_arrow != "none" else ""
         m_end = f' marker-end="url(#arrow-{_color_id(col)})"' if end_arrow != "none" else ""
-        d_path = _orthogonal_rounded_path(pts, radius=6.0)
+        d_path = _orthogonal_rounded_path(pts, radius=8.0)
         svg_parts.append(
             f'<g data-edge="{escape(cid)}"{pill_bbox_attr}>'
             f'<path d="{d_path}" fill="none" stroke="{escape(col)}" '

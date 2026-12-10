@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T05:00:00.000Z" agent="Spartina Forge" version="24.7.17">
+  <diagram id="rag-quickstart-01c" name="Anyscale RAG Quickstart End-to-End Flow">
+    <mxGraphModel dx="940" dy="390" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="390" background="#ffffff" canvasBorder="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hdr_title" value="Anyscale RAG Quickstart — Direct Two-Stage Ingestion to Query Synthesis" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="900" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_11" value="Extract Pages" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="214" y="48" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_12" value="Split Chunks" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="404" y="48" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_13" value="Embed &amp; Store" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="590" y="48" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="&lt;b&gt;Data Repo&lt;/b&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1E293B;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="28" y="86" width="128" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pages" value="&lt;b&gt;Page 1..N&lt;/b&gt;" style="shape=mxgraph.flowchart.multi-document;docStack=1;stackCount=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1E293B;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="222" y="84" width="134" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="chunks" value="&lt;b&gt;Chunk 1..M&lt;/b&gt;" style="rounded=1;arcSize=10;chunkStack=1;stackCount=5;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1E293B;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="412" y="84" width="134" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="emb_in" value="&lt;b&gt;Embedder&lt;/b&gt;" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4A7EC7;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="602" y="84" width="140" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="vstore" value="&lt;b&gt;Vector&lt;/b&gt;&lt;br&gt;&lt;b&gt;Store&lt;/b&gt;" style="shape=cylinder3;size=13;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#C28E2C;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="140" width="126" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="repo" target="pages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="pages" target="chunks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="chunks" target="emb_in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="emb_in" target="vstore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="853" y="126" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q_in" value="&lt;b&gt;User Query&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1E293B;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="28" y="276" width="128" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="q_emb" value="&lt;b&gt;Query&lt;/b&gt;&lt;br&gt;&lt;b&gt;Embed&lt;/b&gt;" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4A7EC7;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="214" y="270" width="142" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="prompt" value="&lt;b&gt;Prompt&lt;/b&gt;&lt;br&gt;&lt;b&gt;Template&lt;/b&gt;" style="shape=document;size=0.15;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#C28E2C;strokeWidth=1.8;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="412" y="272" width="138" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" value="&lt;b&gt;Ray Serve&lt;/b&gt;&lt;br&gt;&lt;b&gt;LLM&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#7C5AA6;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="606" y="272" width="134" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ans" value="&lt;b&gt;Response&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4B9460;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="784" y="276" width="136" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="e_18" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="q_in" target="q_emb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_19" value="Cosine Search" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=0.5;exitY=0.0;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="q_emb" target="vstore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="199" />
+              <mxPoint x="758" y="199" />
+            </Array>
+            <mxPoint x="-50" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="Relevant Chunks" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="vstore" target="prompt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="853" y="258" />
+              <mxPoint x="853" y="240" />
+              <mxPoint x="481" y="240" />
+            </Array>
+            <mxPoint x="-40" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="prompt" target="llm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_22" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="llm" target="ans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
