@@ -238,6 +238,44 @@ def _clamp_pill_center(
     return clamped_x, clamped_y
 
 
+def _dist_point_to_rect(px: float, py: float, r: tuple[float, float, float, float]) -> float:
+    dx = max(0.0, r[0] - px, px - r[2])
+    dy = max(0.0, r[1] - py, py - r[3])
+    return math.hypot(dx, dy)
+
+
+def _dist_rect_to_segment(
+    r: tuple[float, float, float, float],
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+) -> float:
+    x1, y1 = p1
+    x2, y2 = p2
+    if abs(y1 - y2) < 0.5:
+        min_x, max_x = min(x1, x2), max(x1, x2)
+        dx = max(0.0, r[0] - max_x, min_x - r[2])
+        dy = max(0.0, r[1] - y1, y1 - r[3])
+        return math.hypot(dx, dy)
+    if abs(x1 - x2) < 0.5:
+        min_y, max_y = min(y1, y2), max(y1, y2)
+        dx = max(0.0, r[0] - x1, x1 - r[2])
+        dy = max(0.0, r[1] - max_y, min_y - r[3])
+        return math.hypot(dx, dy)
+    return min(
+        _dist_point_to_rect(x1 + (t / 8.0) * (x2 - x1), y1 + (t / 8.0) * (y2 - y1), r)
+        for t in range(9)
+    )
+
+
+def _dist_rect_to_polyline(
+    r: tuple[float, float, float, float],
+    pts: list[tuple[float, float]],
+) -> float:
+    if len(pts) < 2:
+        return 0.0
+    return min(_dist_rect_to_segment(r, a, b) for a, b in zip(pts, pts[1:]))
+
+
 def _choose_edge_pill(
     mx: float,
     my: float,
@@ -247,35 +285,47 @@ def _choose_edge_pill(
     height: int,
     obstacle_rects: list[tuple[float, float, float, float]],
     placed_pills: list[tuple[float, float, float, float]],
+    pts: list[tuple[float, float]] | None = None,
+    has_explicit_offset: bool = False,
 ) -> tuple[float, float]:
     def _pill_for(cx: float, cy: float) -> tuple[float, float, float, float]:
         return (cx - lbl_w / 2.0, cy - lbl_h / 2.0, cx + lbl_w / 2.0, cy + lbl_h / 2.0)
 
-    candidates: list[tuple[float, float]] = [(mx, my)]
-    mid_pill = _pill_for(mx, my)
-    hit_boxes = [r for r in obstacle_rects if _rects_overlap(mid_pill, r, pad=2.0)]
-    if hit_boxes:
-        top_y = min(r[1] for r in hit_boxes)
-        bot_y = max(r[3] for r in hit_boxes)
-        candidates.extend(
-            [
-                (mx, top_y - lbl_h / 2.0 - 4.0),
-                (mx, bot_y + lbl_h / 2.0 + 4.0),
-            ]
-        )
+    anchors: list[tuple[float, float]] = [(mx, my)]
+    if pts and not has_explicit_offset:
+        seg_mids: list[tuple[float, float, float]] = []
+        for a, b in zip(pts, pts[1:]):
+            seg_len = abs(b[0] - a[0]) + abs(b[1] - a[1])
+            if seg_len >= 28.0:
+                seg_mids.append((seg_len, (a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0))
+        seg_mids.sort(key=lambda item: item[0], reverse=True)
+        for _, sx, sy in seg_mids:
+            if abs(sx - mx) > 2.0 or abs(sy - my) > 2.0:
+                anchors.append((sx, sy))
 
-    for dx in (0.0, -70.0, 70.0, -130.0, 130.0):
-        for dy in (-22.0, 22.0, -40.0, 40.0, 0.0):
-            candidates.append((mx + dx, my + dy))
+    shifts: list[tuple[float, float]] = []
+    for dx in (0.0, -12.0, 12.0, -24.0, 24.0, -36.0, 36.0, -48.0, 48.0):
+        for dy in (0.0, -14.0, 14.0, -24.0, 24.0, -36.0, 36.0, -48.0, 48.0, -60.0, 60.0, -72.0, 72.0):
+            if abs(dx) <= 48.0 and abs(dy) <= 72.0:
+                shifts.append((dx, dy))
+    shifts.sort(key=lambda d: d[0] * d[0] + d[1] * d[1])
 
-    for raw_cx, raw_cy in candidates:
-        cx, cy = _clamp_pill_center(raw_cx, raw_cy, lbl_w, lbl_h, width, height)
-        pill = _pill_for(cx, cy)
-        if any(_rects_overlap(pill, vr, pad=2.0) for vr in obstacle_rects):
-            continue
-        if any(_rects_overlap(pill, pr, pad=2.0) for pr in placed_pills):
-            continue
-        return cx, cy
+    candidates: list[tuple[float, float]] = []
+    for ax, ay in anchors:
+        for dx, dy in shifts:
+            candidates.append((ax + dx, ay + dy))
+
+    for pad, max_dist in ((1.5, 68.0), (0.0, 72.0)):
+        for raw_cx, raw_cy in candidates:
+            cx, cy = _clamp_pill_center(raw_cx, raw_cy, lbl_w, lbl_h, width, height)
+            pill = _pill_for(cx, cy)
+            if pts and _dist_rect_to_polyline(pill, pts) > max_dist:
+                continue
+            if any(_rects_overlap(pill, vr, pad=pad) for vr in obstacle_rects):
+                continue
+            if any(_rects_overlap(pill, pr, pad=pad) for pr in placed_pills):
+                continue
+            return cx, cy
 
     return _clamp_pill_center(mx, my, lbl_w, lbl_h, width, height)
 
@@ -869,10 +919,28 @@ def render_drawio_to_svg(
             line_h = efont * 1.34
             lbl_h = max(22.0, len(lines) * line_h + 10.0)
 
-            cx, cy = _choose_edge_pill(mx, my, lbl_w, lbl_h, width, height, obstacle_rects, placed_pills)
+            has_offset = offset is not None and (abs(offset[0]) > 0.5 or abs(offset[1]) > 0.5)
+            cx, cy = _choose_edge_pill(
+                mx,
+                my,
+                lbl_w,
+                lbl_h,
+                width,
+                height,
+                obstacle_rects,
+                placed_pills,
+                pts=pts,
+                has_explicit_offset=has_offset,
+            )
             px0, py0, px1, py1 = cx - lbl_w / 2.0, cy - lbl_h / 2.0, cx + lbl_w / 2.0, cy + lbl_h / 2.0
             placed_pills.append((px0, py0, px1, py1))
             pill_bbox_attr = f' data-pill-bbox="{px0:.1f},{py0:.1f},{lbl_w:.1f},{lbl_h:.1f}"'
+            if overflow_warnings is not None:
+                path_dist = _dist_rect_to_polyline((px0, py0, px1, py1), pts)
+                if path_dist > 72.0:
+                    overflow_warnings.append(
+                        f"{cid} (edge pill): detached {path_dist:.1f}px from arrow polyline (max 72px)"
+                    )
 
             t_start_y = cy - (len(lines) * line_h) / 2.0 + efont * 0.88
             text_els = [
