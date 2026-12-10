@@ -2,6 +2,10 @@
 
 An evidence-first Python library and authenticated FastAPI adapter for financial-document retrieval. Consumers can inject their own retriever and generator, keep source identities and citations, and receive distinct operational error codes. A small generated-data demo makes the installed API runnable on an ordinary CPU without downloading a model or supplying a financial corpus.
 
+![NVIDIA Financial-Report RAG Architecture](docs/figures/nvidia-rag-api-architecture.svg)
+
+> Editable diagram source: [`docs/figures/nvidia-rag-api-architecture.drawio`](docs/figures/nvidia-rag-api-architecture.drawio) · Full architectural deep-dive: [`docs/ARCHITECTURE-BLOG.md`](docs/ARCHITECTURE-BLOG.md)
+
 This is an independent development project licensed under **AGPL-3.0-or-later**. Review [LICENSE](LICENSE) and [third-party and data rights](THIRD_PARTY.md) before integration. The mandatory PyMuPDF/MuPDF dependency has AGPL/commercial terms; this release does not promise unrestricted proprietary relicensing of the combined runtime.
 
 The [ten-report corpus guide](docs/ten-report-corpus-20261012.md) records 3,240 source-linked chunks, a pinned BGE passage matrix and 24 exposed development queries. Its [issuer source registry](corpus/sources-ten-reports.json) and [runtime metadata](docs/acceptance/local-ten-report-runtime-20261012.json) preserve exact provenance. Financial readiness failed: global retrieval accepts unrelated annual-report passages and the current similarity threshold rejects some correct statement pages. Use these recorded cases to reproduce and improve retrieval; they are not an accuracy claim.

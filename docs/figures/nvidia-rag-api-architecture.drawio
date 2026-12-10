@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T23:35:00.000Z" agent="Spartina Engineering" version="24.7.17">
+  <diagram id="nvidia-rag-api-arch" name="NVIDIA Financial-Report RAG API Architecture">
+    <mxGraphModel dx="1440" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="740" background="#f5f1e8">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="hdr_title" value="NVIDIA Financial-Report RAG — Provenance Closure, Period Routing &amp; Failure-Contract API" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1a2e1f;" vertex="1" parent="1">
+          <mxGeometry x="28" y="12" width="1380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_sub" value="Authenticated FastAPI Boundary Separating Byte-Verified Evidence Gating (/v1/query), Opt-In Statement Selection (/v1/statement-candidates) &amp; Operational 503/504 Envelopes" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#4a5d4f;" vertex="1" parent="1">
+          <mxGeometry x="28" y="42" width="1380" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- TOP POOL: Startup Closure & Verified Corpus -->
+        <mxCell id="pool_boot" value="&lt;b&gt;Startup Provenance Closure + Immutable Corpus Registry (serving.py + api.py)&lt;/b&gt;" style="rounded=1;fillColor=none;strokeColor=#6a7b6f;strokeWidth=1.6;dashed=1;dashPattern=8 6;fontColor=#1a2e1f;fontSize=12;align=left;verticalAlign=top;spacingTop=8;html=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="76" width="908" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="n_filings" value="&lt;b&gt;Filings + JSONs&lt;/b&gt;&lt;br&gt;Reviewed SEC PDFs&lt;br&gt;+ source registry" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#faf7f0;strokeColor=#234ccf;strokeWidth=1.8;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="120" width="184" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="n_closure" value="&lt;b&gt;_CorpusClosure Gate&lt;/b&gt;&lt;br&gt;SHA-256 chunks match&lt;br&gt;No pending / symlinks" style="shape=process;size=12;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#1f5b42;strokeWidth=1.8;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="326" y="124" width="222" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="n_store" value="&lt;b&gt;Local Index + Catalog&lt;/b&gt;&lt;br&gt;chunks.jsonl + BGE/TF-IDF&lt;br&gt;204 Qtr + 327 Annual cells" style="shape=cylinder3;size=16;whiteSpace=wrap;html=1;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=1.8;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="644" y="114" width="266" height="118" as="geometry" />
+        </mxCell>
+
+        <!-- MIDDLE ONLINE PATH -->
+        <mxCell id="pool_api" value="&lt;b&gt;Online FastAPI Boundary + Deterministic Query vs. Statement Separation&lt;/b&gt;" style="rounded=1;fillColor=none;strokeColor=#234ccf;strokeWidth=1.6;dashed=1;dashPattern=8 6;fontColor=#1a2e1f;fontSize=12;align=left;verticalAlign=top;spacingTop=8;html=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="274" width="908" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="n_auth" value="&lt;b&gt;FastAPI Bearer Gate&lt;/b&gt;&lt;br&gt;extra=&apos;forbid&apos; (max 500c)&lt;br&gt;X-Request-ID" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=1.8;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="344" width="212" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="n_route" value="&lt;b&gt;Route Type?&lt;/b&gt;&lt;br&gt;/v1/query vs&lt;br&gt;/statement" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=1.8;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="348" y="338" width="194" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="n_evid" value="&lt;b&gt;EvidenceService.query&lt;/b&gt;&lt;br&gt;top_k=5 · thresh=0.78&lt;br&gt;select_evidence() Gate" style="shape=process;size=12;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#1f5b42;strokeWidth=1.8;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="646" y="316" width="264" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="n_stmt" value="&lt;b&gt;/v1/statement-candidates&lt;/b&gt;&lt;br&gt;ReportCatalog ColumnPeriod · 503 if unconfigured" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=1.6;fontColor=#1a2e1f;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="646" y="400" width="264" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- Down block arrow to Guarded Generation Pool -->
+        <mxCell id="arr_gen" value="" style="blockArrow=down;fillColor=#faf7f0;strokeColor=#1f5b42;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="458" y="490" width="38" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- BOTTOM POOL: Grounded Generation Pool -->
+        <mxCell id="pool_gen" value="&lt;b&gt;Guarded Context + Optional Generation Pool (GroundedRagService)&lt;/b&gt;" style="rounded=1;fillColor=none;strokeColor=#1f5b42;strokeWidth=1.6;dashed=1;dashPattern=8 6;fontColor=#1a2e1f;fontSize=12;align=left;verticalAlign=top;spacingTop=8;html=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="28" y="544" width="908" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ctx" value="&lt;b&gt;GroundedContext&lt;/b&gt;&lt;br&gt;Ranked ScoredChunks&lt;br&gt;Immutable Citations" style="rounded=1;arcSize=8;chunkStack=1;whiteSpace=wrap;html=1;fillColor=#faf7f0;strokeColor=#1f5b42;strokeWidth=1.6;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="592" width="222" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="n_llm" value="&lt;b&gt;Optional Generator&lt;/b&gt;&lt;br&gt;OpenAI / Transformers&lt;br&gt;Prompt-Budget + Veto" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=1.6;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="366" y="592" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ans" value="&lt;b&gt;Evidence Preserved&lt;/b&gt;&lt;br&gt;can_answer + citations&lt;br&gt;Withholds upstream errors" style="shape=document;size=0.16;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#1f5b42;strokeWidth=1.6;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="698" y="592" width="212" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- RIGHT ZOOM-IN PANEL: Failure Contract Envelopes -->
+        <mxCell id="zone_contract" value="&lt;b&gt;Zoom-In: Explicit Failure-Contract Envelopes&lt;/b&gt;" style="rounded=1;fillColor=#faf7f0;strokeColor=#6a7b6f;strokeWidth=1.8;dashed=1;dashPattern=8 6;fontColor=#1a2e1f;fontSize=13;align=center;verticalAlign=top;spacingTop=8;html=1;container=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="76" width="452" height="616" as="geometry" />
+        </mxCell>
+        <mxCell id="z_200_ok" value="&lt;b&gt;HTTP 200 (error_code=null)&lt;/b&gt;&lt;br&gt;Grounded Answer OR Semantic&lt;br&gt;Evidence Refusal (can_answer=false)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#1f5b42;strokeWidth=2;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="996" y="130" width="380" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="z_4xx" value="&lt;b&gt;HTTP 401 / 422 Client Boundary&lt;/b&gt;&lt;br&gt;Missing/invalid Bearer token → 401&lt;br&gt;Unknown JSON field or &gt;500c → 422" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fbf1e3;strokeColor=#6a481d;strokeWidth=1.6;fontColor=#1a2e1f;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="996" y="264" width="380" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="z_503" value="&lt;b&gt;HTTP 503 Unavailable&lt;/b&gt;&lt;br&gt;query_service_unavailable / generation_unavailable&lt;br&gt;or STATEMENT_INDEX_NOT_CONFIGURED" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b85450;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontColor=#7f1d1d;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="996" y="388" width="380" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="z_504" value="&lt;b&gt;HTTP 504 Timeout + Ready Marker&lt;/b&gt;&lt;br&gt;generation_timeout preserves prior evidence&lt;br&gt;/healthz live vs /readyz constant marker" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b85450;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontColor=#7f1d1d;fontSize=11.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="996" y="512" width="380" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="z_honesty" value="&lt;b&gt;Empirical Honesty Note:&lt;/b&gt; Global cosine admits wrong&lt;br&gt;fiscal periods; statement candidate routing is opt-in." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#234ccf;strokeWidth=1.4;fontColor=#1a2e1f;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="996" y="622" width="380" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES -->
+        <mxCell id="e_n1" value="① verify" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1f5b42;strokeWidth=2.2;fontSize=10.5;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_filings" target="n_closure">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n2" value="② bind" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#6a481d;strokeWidth=2.2;fontSize=10.5;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_closure" target="n_store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n3" value="③ query" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#234ccf;strokeWidth=2.2;fontSize=10.5;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_auth" target="n_route">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n4" value="④ dense" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1f5b42;strokeWidth=2.2;fontSize=10.5;exitX=1.0;exitY=0.3;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_route" target="n_evid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n5" value="opt-in" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#234ccf;strokeWidth=2.0;fontSize=10.5;exitX=1.0;exitY=0.7;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_route" target="n_stmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n6" value="⑤ pass" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1f5b42;strokeWidth=2.2;fontSize=10.5;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_ctx" target="n_llm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n7" value="⑥ emit" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1f5b42;strokeWidth=2.2;fontSize=10.5;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_llm" target="n_ans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n_out" value="⑦ contract" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#234ccf;strokeWidth=2.2;fontSize=10.5;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="n_ans" target="z_200_ok">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="946" y="634" />
+              <mxPoint x="946" y="181" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="ftr_legend" value="Solid emerald/blue: verified corpus startup &amp; bounded retrieval flow | Red dashed: explicit 503/504 failure contracts retaining evidence." style="text;html=0;fontSize=11.5;fontColor=#4a5d4f;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="28" y="706" width="1384" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
