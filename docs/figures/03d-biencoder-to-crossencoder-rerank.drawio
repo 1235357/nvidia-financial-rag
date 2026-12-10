@@ -19,16 +19,16 @@
         <mxCell id="lbl_14" value="Context Window" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="732" y="54" width="180" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="idx" value="&lt;b&gt;Vector&lt;/b&gt;&lt;br&gt;&lt;b&gt;Store&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;10K+ Chunks&lt;/span&gt;" style="shape=cylinder3;size=13;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#C28E2C;strokeWidth=1.8;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="idx" value="&lt;b&gt;Vector&lt;/b&gt;&lt;br&gt;&lt;b&gt;Store&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;10K+ Chunks&lt;/span&gt;" style="shape=cylinder3;size=13;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#b45309;strokeWidth=1.8;fontColor=#0F172A;fontSize=15;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="26" y="98" width="126" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="bi" value="&lt;b&gt;Bi-Encoder&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;Cosine Dot Prod&lt;/span&gt;" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#4A7EC7;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="bi" value="&lt;b&gt;Bi-Encoder&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;Cosine Dot Prod&lt;/span&gt;" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#002fa7;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="214" y="110" width="178" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="cross" value="&lt;b&gt;Cross-Encoder&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;Token Attention&lt;/span&gt;" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#7C5AA6;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="cross" value="&lt;b&gt;Cross-Encoder&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;Token Attention&lt;/span&gt;" style="shape=hexagon;size=16;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#6d28d9;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="464" y="110" width="188" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="top5" value="&lt;b&gt;Ranked Top-5&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;High Signal&lt;/span&gt;" style="rounded=1;arcSize=10;chunkStack=1;stackCount=5;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4B9460;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="top5" value="&lt;b&gt;Ranked Top-5&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#475569&quot;&gt;High Signal&lt;/span&gt;" style="rounded=1;arcSize=10;chunkStack=1;stackCount=5;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#047857;strokeWidth=1.8;fontColor=#0F172A;fontSize=15.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="734" y="112" width="176" height="84" as="geometry" />
         </mxCell>
         <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=none;endArrow=classic;strokeColor=#334155;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="idx" target="bi">

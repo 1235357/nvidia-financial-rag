@@ -4,7 +4,7 @@
 
 ![NVIDIA Financial-Report RAG API Architecture](figures/nvidia-rag-api-architecture.svg)
 
-*Figure: Two-panel Kunling architecture diagram ([editable `.drawio` source](figures/nvidia-rag-api-architecture.drawio)). Left: external callers & corporate filing PDFs flowing through byte-verified manifest loaders, FastAPI route discrimination (`/v1/query` vs `/v1/statement-candidates`), deterministic `EvidenceService` + `ReportCatalog` routing, and guarded `GroundedRagService` generation. Right: zoom-in verification checks separating lexical/dense abstention, operational `503`/`504` envelopes, and table-cell source binding.*
+*Figure: Two-panel Clear-Paper v5 architecture diagram ([editable `.drawio` source](figures/nvidia-rag-api-architecture.drawio)). Left: external callers & corporate filing PDFs flowing through byte-verified manifest loaders, FastAPI route discrimination (`/v1/query` vs `/v1/statement-candidates`), deterministic `EvidenceService` + `ReportCatalog` routing, and guarded `GroundedRagService` generation. Right: zoom-in verification checks separating lexical/dense abstention, operational `503`/`504` envelopes, and table-cell source binding.*
 
 ---
 

@@ -1,23 +1,21 @@
-"""Deterministic stdlib Kunling Geng / Anyscale Semantic Draw.io XML -> SVG compiler (v4).
+"""Deterministic stdlib Kunling Geng / Anyscale Semantic Draw.io XML -> SVG compiler (v5).
 
 Renders Draw.io XML (`mxfile`/`mxGraphModel`) into standalone portable SVG
 with optional embedded pinned Manrope font bytes, exact OFL license metadata,
-and semantic Anyscale / Kunling shapes:
+and semantic Anyscale / Kunling shapes + v5 architectural card chrome:
   1. shape=cylinder3 (3D cylinder + top ellipse cap; size=...)
-  2. shape=hexagon (6-point encoder / router / pruner)
+  2. shape=hexagon (6-point encoder / router / pruner; size=...)
   3. shape=document (wavy S-bottom document)
   4. shape=mxgraph.flowchart.multi-document or docStack=1 (stacked docs; stackCount=2..6)
   5. chunkStack=1 (stacked rounded chunks; stackCount=2..6)
   6. shape=process (double-bar compiled prompt / pipeline step)
   7. ellipse (circle / oval terminal node)
-  8. shape=cloud (smooth cubic-bezier silhouette; precedes ellipse precedence)
-  9. rhombus (decision diamond)
+  8. shape=cloud (smooth cubic-bezier silhouette; sampled perimeter snapping)
+  9. rhombus (decision diamond; collinear side-preserving port snapping)
  10. blockArrow=down|right|up|left or shape=flexArrow (worker-pool drop arrow)
- 11. Borderless canvasBorder=0 option, per-span font-size hierarchy (15-17px bold
-     titles + 12.5-13.5px sublabels), recursive parent/group coordinate chains,
-     sourcePoint/targetPoint edges, plainEdgeLabel=1 solid cutout labels,
-     shadow=0 flat cards, <filter id="card-shadow">, 8px Q rounded corners,
-     scoped V4_COMPACT_STEMS readability checks, and --no-embed-font/--check CLI.
+ 11. v5 architectural cards (cardAccent=, cardAccentPos=, badge=, icon=, specChip=),
+     zone header pills inside container <g>, canvasBorder=0, Clear-Paper #ffffff/#cbd5e1
+     defaults, <=24px pill-to-path check, <=2.5px endpoint gap check, and legacy beige ban.
 """
 from __future__ import annotations
 
@@ -41,10 +39,11 @@ FORBIDDEN_LEAK_RE = re.compile(
     r"(?<!\d)(?:192\.168\.\d+|10\.33\.\d+|/(?:data|home|opt)/[A-Za-z0-9._-]+|(?i:[a-z]:\\(?:Users|Desktop)\\[^\s\"'<>]+)|(?<![0-9a-zA-Z])\.(?:18|141|15)(?=[:/\s\"',)\x60]|$))"
     r"|EasyConnect|elephant-goldfish|c3dgx\d*",
 )
+LEGACY_BEIGE_RE = re.compile(r"#(?:f2f0e9|f5f1e8|faf7f0|eee8dc|f8f7f4)\b", re.IGNORECASE)
 
 CONTAINER_PREFIXES = ("lane", "zone", "pool", "hdr", "ftr")
 CONTAINER_IDS = frozenset(("panel", "tiers", "legend", "title", "hdr_title", "hdr_sub", "ftr_legend"))
-LEGACY_UNMANAGED_STEMS = frozenset(("04-evidence-to-calculation", "two-lifecycles"))
+LEGACY_UNMANAGED_STEMS = frozenset()
 
 DEFAULT_STEMS = [
     "nvidia-rag-api-architecture",
@@ -58,7 +57,7 @@ DEFAULT_STEMS = [
     "10a-heterogeneous-ingestion-ray",
     "10b-serving-prefix-multilevel-cache",
 ]
-V4_COMPACT_STEMS = frozenset(s for s in DEFAULT_STEMS if s != 'nvidia-rag-api-architecture')
+V4_COMPACT_STEMS = frozenset(s for s in DEFAULT_STEMS if s != "nvidia-rag-api-architecture")
 
 
 @dataclass(frozen=True)
@@ -302,6 +301,23 @@ def _dist_rect_to_segment(
     )
 
 
+def _dist_pt_to_segment(px: float, py: float, p1: tuple[float, float], p2: tuple[float, float]) -> float:
+    x1, y1 = p1
+    x2, y2 = p2
+    dx, dy = x2 - x1, y2 - y1
+    seg2 = dx * dx + dy * dy
+    if seg2 < 1e-6:
+        return math.hypot(px - x1, py - y1)
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / seg2))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def _dist_pt_to_polyline(px: float, py: float, pts: list[tuple[float, float]]) -> float:
+    if len(pts) < 2:
+        return 0.0
+    return min(_dist_pt_to_segment(px, py, a, b) for a, b in zip(pts, pts[1:]))
+
+
 def _dist_rect_to_polyline(
     r: tuple[float, float, float, float],
     pts: list[tuple[float, float]],
@@ -339,10 +355,9 @@ def _choose_edge_pill(
                 anchors.append((sx, sy))
 
     shifts: list[tuple[float, float]] = []
-    for dx in (0.0, -12.0, 12.0, -24.0, 24.0, -36.0, 36.0, -48.0, 48.0):
-        for dy in (0.0, -14.0, 14.0, -24.0, 24.0, -36.0, 36.0, -48.0, 48.0, -60.0, 60.0, -72.0, 72.0):
-            if abs(dx) <= 48.0 and abs(dy) <= 72.0:
-                shifts.append((dx, dy))
+    for dx in (0.0, -10.0, 10.0, -18.0, 18.0, -28.0, 28.0, -40.0, 40.0):
+        for dy in (0.0, -10.0, 10.0, -18.0, 18.0, -23.0, 23.0):
+            shifts.append((dx, dy))
     shifts.sort(key=lambda d: d[0] * d[0] + d[1] * d[1])
 
     candidates: list[tuple[float, float]] = []
@@ -350,11 +365,11 @@ def _choose_edge_pill(
         for dx, dy in shifts:
             candidates.append((ax + dx, ay + dy))
 
-    for pad, max_dist in ((1.5, 68.0), (0.0, 72.0)):
+    for pad, max_dist in ((1.5, 22.0), (0.0, 23.5)):
         for raw_cx, raw_cy in candidates:
             cx, cy = _clamp_pill_center(raw_cx, raw_cy, lbl_w, lbl_h, width, height)
             pill = _pill_for(cx, cy)
-            if pts and _dist_rect_to_polyline(pill, pts) > max_dist:
+            if pts and _dist_pt_to_polyline(cx, cy, pts) > max_dist:
                 continue
             if any(_rects_overlap(pill, vr, pad=pad) for vr in obstacle_rects):
                 continue
@@ -405,8 +420,166 @@ def _render_tspans(
     return "".join(parts)
 
 
-def _anchor_point(box: tuple[float, float, float, float], ax: float, ay: float) -> tuple[float, float]:
+def _hex_indent_frac(w: float, style: dict[str, str]) -> float:
+    raw_sz = float(style.get("size", str(min(22.0, w * 0.14))))
+    indent = min(max(raw_sz if raw_sz > 1.0 else w * raw_sz, 10.0), w * 0.28)
+    return indent / max(w, 1.0)
+
+
+def _cyl_cap_h(h: float, style: dict[str, str]) -> float:
+    raw_sz = float(style.get("size", "14"))
+    return min(max(raw_sz if raw_sz > 1.0 else h * raw_sz, 10.0), h * 0.34)
+
+
+def _doc_wave_h(h: float, style: dict[str, str], default_frac: str = "0.18") -> float:
+    raw_s = float(style.get("size", default_frac))
+    return min(max(h * raw_s if raw_s <= 1.0 else raw_s, 8.0), h * 0.30)
+
+
+def _cloud_perimeter_samples() -> list[tuple[float, float]]:
+    """Normalized [0..1]^2 silhouette samples matching SVG cloud cubic Beziers."""
+    segs = (
+        ((0.25, 0.28), (0.06, 0.28), (0.02, 0.52), (0.16, 0.62)),
+        ((0.16, 0.62), (0.04, 0.76), (0.18, 0.94), (0.34, 0.86)),
+        ((0.34, 0.86), (0.42, 0.96), (0.64, 0.96), (0.72, 0.86)),
+        ((0.72, 0.86), (0.88, 0.92), (0.98, 0.74), (0.88, 0.60)),
+        ((0.88, 0.60), (0.98, 0.44), (0.84, 0.24), (0.70, 0.28)),
+        ((0.70, 0.28), (0.66, 0.08), (0.36, 0.06), (0.25, 0.28)),
+    )
+    out: list[tuple[float, float]] = []
+    steps = 20
+    for p0, p1, p2, p3 in segs:
+        for i in range(steps):
+            t = i / steps
+            mt = 1.0 - t
+            px = (mt ** 3) * p0[0] + 3 * (mt ** 2) * t * p1[0] + 3 * mt * (t ** 2) * p2[0] + (t ** 3) * p3[0]
+            py = (mt ** 3) * p0[1] + 3 * (mt ** 2) * t * p1[1] + 3 * mt * (t ** 2) * p2[1] + (t ** 3) * p3[1]
+            out.append((px, py))
+    return out
+
+
+_CLOUD_NORM_RING = _cloud_perimeter_samples()
+
+
+def _anchor_point(
+    box: tuple[float, float, float, float],
+    ax: float,
+    ay: float,
+    shape_kind: str = "rect",
+    style: dict[str, str] | None = None,
+) -> tuple[float, float]:
     x, y, w, h = box
+    st = style or {}
+    u, v = ax - 0.5, ay - 0.5
+    if abs(u) < 1e-6 and abs(v) < 1e-6:
+        return (x + 0.5 * w, y + 0.5 * h)
+
+    if shape_kind == "rhombus":
+        if ax in (0.0, 1.0) and 0.0 < ay < 1.0:
+            su = (0.5 - abs(v)) * (1.0 if u > 0 else -1.0)
+            return (x + (0.5 + su) * w, y + ay * h)
+        if ay in (0.0, 1.0) and 0.0 < ax < 1.0:
+            sv = (0.5 - abs(u)) * (1.0 if v > 0 else -1.0)
+            return (x + ax * w, y + (0.5 + sv) * h)
+        k = 0.5 / max(abs(u) + abs(v), 1e-6)
+        return (x + (0.5 + k * u) * w, y + (0.5 + k * v) * h)
+
+    if shape_kind == "hexagon":
+        s = _hex_indent_frac(w, st)
+        if ax in (0.0, 1.0) and abs(v) <= 0.5:
+            su = max(0.0, 0.5 - 2.0 * s * abs(v)) * (1.0 if u > 0 else -1.0)
+            return (x + (0.5 + su) * w, y + ay * h)
+        if ay in (0.0, 1.0):
+            if abs(u) <= 0.5 - s + 1e-6:
+                return (x + ax * w, y + ay * h)
+            sv = max(0.0, (0.5 - abs(u)) / max(2.0 * s, 1e-6)) * (1.0 if v > 0 else -1.0)
+            return (x + ax * w, y + (0.5 + sv) * h)
+        k = min(0.5 / max(abs(v), 1e-6), 0.5 / max(abs(u) + 2.0 * s * abs(v), 1e-6))
+        return (x + (0.5 + k * u) * w, y + (0.5 + k * v) * h)
+
+    if shape_kind == "ellipse":
+        k = 0.5 / max(math.hypot(u, v), 1e-6)
+        return (x + (0.5 + k * u) * w, y + (0.5 + k * v) * h)
+
+    if shape_kind == "cylinder3":
+        ry = _cyl_cap_h(h, st) / 2.0
+        tx = max(-1.0, min(1.0, (ax - 0.5) * 2.0))
+        arc_dy = ry * math.sqrt(max(0.0, 1.0 - tx * tx))
+        if abs(ay) < 1e-6:
+            return (x + ax * w, y + ry - arc_dy)
+        if abs(ay - 1.0) < 1e-6:
+            return (x + ax * w, y + h - ry + arc_dy)
+        if ax in (0.0, 1.0):
+            clamped_y = min(max(y + ay * h, y + ry), y + h - ry)
+            return (x + ax * w, clamped_y)
+        return (x + ax * w, y + ay * h)
+
+    if shape_kind == "document":
+        if abs(ay - 1.0) < 1e-6 and 0.0 <= ax <= 1.0:
+            wh = _doc_wave_h(h, st, "0.18")
+            yr, ym, yc, yl = h - 0.55 * wh, h - 0.50 * wh, h - 1.15 * wh, h - 0.30 * wh
+            if ax >= 0.5:
+                t = (1.0 - ax) / 0.5
+                y_loc = ((1 - t) ** 2) * yr + 2 * (1 - t) * t * yc + (t ** 2) * ym
+            else:
+                t = (0.5 - ax) / 0.5
+                ymirror = 2.0 * ym - yc
+                y_loc = ((1 - t) ** 2) * ym + 2 * (1 - t) * t * ymirror + (t ** 2) * yl
+            return (x + ax * w, y + y_loc)
+        return (x + ax * w, y + ay * h)
+
+    if shape_kind == "cloud":
+        best_px, best_py = x + ax * w, y + ay * h
+        if ax in (0.0, 1.0) and 0.15 <= ay <= 0.90:
+            side = [p for p in _CLOUD_NORM_RING if (p[0] >= 0.5 if ax == 1.0 else p[0] <= 0.5)]
+            if side:
+                nx, ny = min(side, key=lambda p: abs(p[1] - ay) * 3.0 + (1.0 - p[0] if ax == 1.0 else p[0]) * 0.4)
+                return (x + nx * w, y + ny * h)
+        if ay in (0.0, 1.0) and 0.10 <= ax <= 0.90:
+            side = [p for p in _CLOUD_NORM_RING if (p[1] >= 0.5 if ay == 1.0 else p[1] <= 0.5)]
+            if side:
+                nx, ny = min(side, key=lambda p: abs(p[0] - ax) * 3.0 + (1.0 - p[1] if ay == 1.0 else p[1]) * 0.4)
+                return (x + nx * w, y + ny * h)
+        du, dv = u / max(math.hypot(u, v), 1e-6), v / max(math.hypot(u, v), 1e-6)
+        best_score = -1e9
+        for px, py in _CLOUD_NORM_RING:
+            pu, pv = px - 0.5, py - 0.5
+            r = math.hypot(pu, pv)
+            if r < 1e-6:
+                continue
+            align = (pu * du + pv * dv) / r
+            score = align * 10.0 + r
+            if score > best_score:
+                best_score = score
+                best_px, best_py = x + px * w, y + py * h
+        return (best_px, best_py)
+
+    if shape_kind in ("multi-document", "chunkStack"):
+        try:
+            stack_n = max(2, min(6, int(st.get("stackCount", "3"))))
+        except ValueError:
+            stack_n = 3
+        if shape_kind == "multi-document":
+            dx = min(7.0, w * 0.055) if stack_n <= 3 else min(5.5, w * 0.045)
+            dy = min(6.0, h * 0.075) if stack_n <= 3 else min(4.8, h * 0.062)
+        else:
+            dx = min(7.0, w * 0.055) if stack_n <= 3 else min(5.0, w * 0.045)
+            dy = min(6.0, h * 0.075) if stack_n <= 3 else min(4.5, h * 0.060)
+        sw, sh = w - (stack_n - 1) * dx, h - (stack_n - 1) * dy
+        if abs(ax) < 1e-6:
+            return (x if ay * h <= sh else x + (stack_n - 1) * dx, y + ay * h)
+        if abs(ax - 1.0) < 1e-6:
+            return (x + w if ay * h >= (stack_n - 1) * dy else x + sw, y + ay * h)
+        if abs(ay) < 1e-6:
+            return (x + ax * w, y if ax * w <= sw else y + (stack_n - 1) * dy)
+        if abs(ay - 1.0) < 1e-6:
+            px = x + ax * w
+            py_base = y + h if ax * w >= (stack_n - 1) * dx else y + sh
+            if shape_kind == "multi-document":
+                wh = _doc_wave_h(sh, st, "0.17")
+                return (px, py_base - 0.50 * wh)
+            return (px, py_base)
+
     return (x + ax * w, y + ay * h)
 
 
@@ -425,6 +598,10 @@ def _resolve_edge_points(
     waypoints: list[tuple[float, float]],
     source_pt: tuple[float, float] | None = None,
     target_pt: tuple[float, float] | None = None,
+    src_kind: str = "rect",
+    src_style: dict[str, str] | None = None,
+    tgt_kind: str = "rect",
+    tgt_style: dict[str, str] | None = None,
 ) -> list[tuple[float, float]]:
     has_exit = "exitX" in style or "exitY" in style
     has_entry = "entryX" in style or "entryY" in style
@@ -448,12 +625,12 @@ def _resolve_edge_points(
         nx, ny = 0.5, 0.0
 
     p0 = (
-        _anchor_point(src_box, ex, ey)
+        _anchor_point(src_box, ex, ey, src_kind, src_style)
         if src_box is not None
         else (source_pt if source_pt is not None else (waypoints[0] if waypoints else None))
     )
     p1 = (
-        _anchor_point(tgt_box, nx, ny)
+        _anchor_point(tgt_box, nx, ny, tgt_kind, tgt_style)
         if tgt_box is not None
         else (target_pt if target_pt is not None else (waypoints[-1] if waypoints else None))
     )
@@ -569,6 +746,32 @@ def _detect_shape_kind(style: dict[str, str]) -> str:
     if "rhombus" in style or shape == "rhombus":
         return "rhombus"
     return "rect"
+
+
+def _render_card_icon(icon_name: str, x: float, y: float, color: str) -> str:
+    """Render a crisp 16x16 stroke-only semantic icon anchored at (x, y)."""
+    s = escape(color)
+    sw = 'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    shapes: dict[str, str] = {
+        "pdf": f'<path d="M{x+3:.1f},{y+1.5:.1f} h7 l3,3 v10 h-10 z M{x+10:.1f},{y+1.5:.1f} v3 h3 M{x+5.5:.1f},{y+8.5:.1f} h5 M{x+5.5:.1f},{y+11.5:.1f} h3.5" stroke="{s}" {sw}/>',
+        "db": f'<ellipse cx="{x+8:.1f}" cy="{y+4:.1f}" rx="5" ry="2.2" stroke="{s}" {sw}/><path d="M{x+3:.1f},{y+4:.1f} v8 c0,1.2 2.2,2.2 5,2.2 s5,-1 5,-2.2 v-8 M{x+3:.1f},{y+8:.1f} c0,1.2 2.2,2.2 5,2.2 s5,-1 5,-2.2" stroke="{s}" {sw}/>',
+        "table": f'<rect x="{x+2:.1f}" y="{y+2.5:.1f}" width="12" height="11" rx="1.5" stroke="{s}" {sw}/><path d="M{x+2:.1f},{y+6.2:.1f} h12 M{x+6:.1f},{y+6.2:.1f} v7.3 M{x+10:.1f},{y+6.2:.1f} v7.3" stroke="{s}" {sw}/>',
+        "vector": f'<circle cx="{x+4:.1f}" cy="{y+12:.1f}" r="1.8" stroke="{s}" {sw}/><circle cx="{x+12:.1f}" cy="{y+4:.1f}" r="1.8" stroke="{s}" {sw}/><circle cx="{x+12:.1f}" cy="{y+12:.1f}" r="1.8" stroke="{s}" {sw}/><path d="M{x+5.3:.1f},{y+10.7:.1f} L{x+10.7:.1f},{y+5.3:.1f} M{x+5.8:.1f},{y+12:.1f} h4.4" stroke="{s}" {sw}/>',
+        "llm": f'<rect x="{x+4:.1f}" y="{y+4:.1f}" width="8" height="8" rx="1.5" stroke="{s}" {sw}/><path d="M{x+6:.1f},{y+1.5:.1f} v2.5 M{x+10:.1f},{y+1.5:.1f} v2.5 M{x+6:.1f},{y+12:.1f} v2.5 M{x+10:.1f},{y+12:.1f} v2.5 M{x+1.5:.1f},{y+6:.1f} h2.5 M{x+1.5:.1f},{y+10:.1f} h2.5 M{x+12:.1f},{y+6:.1f} h2.5 M{x+12:.1f},{y+10:.1f} h2.5" stroke="{s}" {sw}/>',
+        "shield": f'<path d="M{x+8:.1f},{y+1.8:.1f} l5.5,2.2 v4.2 c0,3.4 -2.3,5.6 -5.5,6.5 c-3.2,-0.9 -5.5,-3.1 -5.5,-6.5 v-4.2 z" stroke="{s}" {sw}/><path d="M{x+5.8:.1f},{y+8.2:.1f} l1.6,1.6 l3,-3.2" stroke="{s}" {sw}/>',
+        "terminal": f'<rect x="{x+1.8:.1f}" y="{y+2.5:.1f}" width="12.4" height="11" rx="1.8" stroke="{s}" {sw}/><path d="M{x+4.8:.1f},{y+6.2:.1f} l2.4,2 l-2.4,2 M{x+8.2:.1f},{y+10.2:.1f} h3" stroke="{s}" {sw}/>',
+        "browser": f'<rect x="{x+1.8:.1f}" y="{y+2.5:.1f}" width="12.4" height="11" rx="1.8" stroke="{s}" {sw}/><path d="M{x+1.8:.1f},{y+5.8:.1f} h12.4" stroke="{s}" {sw}/>',
+        "filter": f'<path d="M{x+2.2:.1f},{y+3:.1f} h11.6 l-4.4,5.2 v4.5 l-2.8,-1.3 v-3.2 z" stroke="{s}" {sw}/>',
+        "cpu": f'<rect x="{x+4:.1f}" y="{y+4:.1f}" width="8" height="8" rx="1.2" stroke="{s}" {sw}/><path d="M{x+6.5:.1f},{y+6.5:.1f} h3 v3 h-3 z M{x+8:.1f},{y+1.5:.1f} v2.5 M{x+8:.1f},{y+12:.1f} v2.5 M{x+1.5:.1f},{y+8:.1f} h2.5 M{x+12:.1f},{y+8:.1f} h2.5" stroke="{s}" {sw}/>',
+        "gpu": f'<rect x="{x+2:.1f}" y="{y+4:.1f}" width="12" height="8" rx="1.5" stroke="{s}" {sw}/><circle cx="{x+6:.1f}" cy="{y+8:.1f}" r="2" stroke="{s}" {sw}/><circle cx="{x+10.8:.1f}" cy="{y+8:.1f}" r="1.4" stroke="{s}" {sw}/>',
+        "split": f'<path d="M{x+2:.1f},{y+8:.1f} h4.5 l3,-3.8 h4 M{x+6.5:.1f},{y+8:.1f} l3,3.8 h4 M{x+11.8:.1f},{y+2.6:.1f} l2,1.6 l-2,1.6 M{x+11.8:.1f},{y+10.2:.1f} l2,1.6 l-2,1.6" stroke="{s}" {sw}/>',
+        "cache": f'<path d="M{x+9.2:.1f},{y+2:.1f} l-4.8,6.5 h4 l-1.6,5.5 l5.2,-6.8 h-4 z" stroke="{s}" {sw}/>',
+        "eval": f'<path d="M{x+2.5:.1f},{y+13.5:.1f} h11 M{x+4.2:.1f},{y+11.2:.1f} v-3.2 M{x+8:.1f},{y+11.2:.1f} v-6 M{x+11.8:.1f},{y+11.2:.1f} v-8" stroke="{s}" {sw}/>',
+        "mail": f'<rect x="{x+2:.1f}" y="{y+3.2:.1f}" width="12" height="9.6" rx="1.5" stroke="{s}" {sw}/><path d="M{x+2.4:.1f},{y+3.8:.1f} l5.6,4.6 l5.6,-4.6" stroke="{s}" {sw}/>',
+        "video": f'<rect x="{x+1.8:.1f}" y="{y+3.5:.1f}" width="9" height="9" rx="1.5" stroke="{s}" {sw}/><path d="M{x+10.8:.1f},{y+6.2:.1f} l3.4,-2 v7.6 l-3.4,-2 z" stroke="{s}" {sw}/>',
+        "chart": f'<path d="M{x+2.2:.1f},{y+13:.1f} L{x+6:.1f},{y+8.5:.1f} L{x+9.2:.1f},{y+10.2:.1f} L{x+13.8:.1f},{y+4:.1f}" stroke="{s}" {sw}/><circle cx="{x+13.8:.1f}" cy="{y+4:.1f}" r="1.2" fill="{s}"/>',
+    }
+    return shapes.get(icon_name, "")
 
 
 def _render_shape_geometry(
@@ -696,6 +899,75 @@ def _render_shape_geometry(
         rx = min(20.0, min(w, h) * (arc_size / 100.0) if arc_size >= 15 else 8.0)
     else:
         rx = 0.0
+    accent = style.get("cardAccent", "").strip()
+    if accent and shape_kind == "rect" and not _is_container("", style):
+        card_rx = float(style.get("cardRadius", "10"))
+        card_stroke = style.get("strokeColor", "#cbd5e1")
+        card_sw = style.get("strokeWidth", "1.3")
+        card_fill = "#ffffff" if fill == "none" else fill
+        parts = [
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{card_rx:.1f}" '
+            f'fill="{escape(card_fill)}" stroke="{escape(card_stroke)}" stroke-width="{escape(card_sw)}"{dash_attr}/>'
+        ]
+        accent_pos = style.get("cardAccentPos", "left")
+        if accent_pos == "top":
+            parts.append(
+                f'<rect x="{x + 12.0:.1f}" y="{y + 1.5:.1f}" width="{max(16.0, w - 24.0):.1f}" height="3.5" rx="1.8" fill="{escape(accent)}"/>'
+            )
+            pad_top_extra = 7.0
+            pad_left_extra = 0.0
+        else:
+            parts.append(
+                f'<rect x="{x + 1.5:.1f}" y="{y + 10.0:.1f}" width="3.5" height="{max(14.0, h - 20.0):.1f}" rx="1.8" fill="{escape(accent)}"/>'
+            )
+            pad_top_extra = 0.0
+            pad_left_extra = 7.0
+
+        icon_name = style.get("icon", "").strip()
+        badge_txt = style.get("badge", "").strip()
+        header_row = bool(badge_txt) and h >= 84.0
+        if icon_name:
+            parts.append(_render_card_icon(icon_name, x + 10.0 + pad_left_extra, y + 8.0 + pad_top_extra, accent))
+            if not header_row:
+                pad_left_extra += 18.0
+
+        if badge_txt:
+            bw = max(24.0, len(badge_txt) * 7.2 + 12.0)
+            bx = x + w - bw - 8.0
+            by = y + 7.0 + pad_top_extra
+            parts.append(
+                f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="18.0" rx="4" '
+                f'fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>'
+                f'<text x="{bx + bw / 2.0:.1f}" y="{by + 12.4:.1f}" text-anchor="middle" '
+                f'font-family="\'Cascadia Code\',Consolas,ui-monospace,monospace" font-size="10" font-weight="700" '
+                f'fill="#334155">{escape(badge_txt)}</text>'
+            )
+        if header_row:
+            pad_top_extra += 22.0
+
+        spec_chip = style.get("specChip", "").strip()
+        pad_bot_extra = 4.0
+        if spec_chip:
+            cw = min(w - 20.0, max(54.0, len(spec_chip) * 6.5 + 14.0))
+            cx_c = x + (w - cw) / 2.0
+            cy_c = y + h - 24.0
+            parts.append(
+                f'<rect x="{cx_c:.1f}" y="{cy_c:.1f}" width="{cw:.1f}" height="17.0" rx="4" '
+                f'fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>'
+                f'<text x="{cx_c + cw / 2.0:.1f}" y="{cy_c + 12.0:.1f}" text-anchor="middle" '
+                f'font-family="\'Cascadia Code\',Consolas,ui-monospace,monospace" font-size="10" '
+                f'fill="#334155">{escape(spec_chip)}</text>'
+            )
+            pad_bot_extra = 26.0
+
+        pad_l = max(12.0, float(style.get("spacingLeft", style.get("spacing", "10")))) + pad_left_extra
+        pad_r = max(12.0, float(style.get("spacingRight", style.get("spacing", "10"))))
+        return (
+            "".join(parts),
+            (x + pad_l, y + 6.0 + pad_top_extra, max(20.0, w - pad_l - pad_r), max(16.0, h - 10.0 - pad_top_extra - pad_bot_extra)),
+            pad_l,
+        )
+
     geom = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" {stroke_attr}/>'
     pad = float(style.get("spacingLeft", style.get("spacing", "10")))
     return (geom, (x + pad, y + 4.0, w - 2.0 * pad, h - 8.0), pad)
@@ -729,7 +1001,7 @@ def _render_flex_edge(
         (p0[0] - stem_hw * nx, p0[1] - stem_hw * ny),
     ]
     pts_attr = " ".join(f"{px:.1f},{py:.1f}" for px, py in poly)
-    poly_fill = "#faf7f0" if fill == "none" else fill
+    poly_fill = "#ffffff" if fill == "none" else fill
     return f'<polygon points="{pts_attr}" fill="{escape(poly_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"/>'
 
 
@@ -805,6 +1077,7 @@ def render_drawio_to_svg(
 
     vertices: list[tuple[str, str, dict[str, str], float, float, float, float]] = []
     vertex_boxes: dict[str, tuple[float, float, float, float]] = {}
+    vertex_kinds: dict[str, tuple[str, dict[str, str]]] = {}
     edge_label_children: dict[str, str] = {}
     edges: list[
         tuple[
@@ -839,6 +1112,7 @@ def render_drawio_to_svg(
             box = (ox + gx, oy + gy, gw, gh)
             vertices.append((cid, val, style, *box))
             vertex_boxes[cid] = box
+            vertex_kinds[cid] = (_detect_shape_kind(style), style)
         elif cell.attrib.get("edge") == "1" and geo is not None:
             ox, oy = _cell_world_origin(parent_id)
             pts: list[tuple[float, float]] = []
@@ -869,6 +1143,8 @@ def render_drawio_to_svg(
     resolved_edges: list[tuple[str, str, dict[str, str], list[tuple[float, float]], tuple[float, float] | None]] = []
     for cid, val, src_id, tgt_id, style, waypoints, offset, source_pt, target_pt in edges:
         effective_val = val or edge_label_children.get(cid, "")
+        sk, ss = vertex_kinds.get(src_id or "", ("rect", {}))
+        tk, ts = vertex_kinds.get(tgt_id or "", ("rect", {}))
         pts = _resolve_edge_points(
             vertex_boxes.get(src_id or ""),
             vertex_boxes.get(tgt_id or ""),
@@ -876,9 +1152,22 @@ def render_drawio_to_svg(
             waypoints,
             source_pt=source_pt,
             target_pt=target_pt,
+            src_kind=sk,
+            src_style=ss,
+            tgt_kind=tk,
+            tgt_style=ts,
         )
         if len(pts) >= 2:
             resolved_edges.append((cid, effective_val, style, pts, offset))
+            if overflow_warnings is not None:
+                sb = vertex_boxes.get(src_id or "")
+                if sb is not None:
+                    if not (sb[0] - 2.5 <= pts[0][0] <= sb[0] + sb[2] + 2.5 and sb[1] - 2.5 <= pts[0][1] <= sb[1] + sb[3] + 2.5):
+                        overflow_warnings.append(f"{cid}: start endpoint {pts[0]} detached (>2.5px) from source {src_id!r}")
+                tb = vertex_boxes.get(tgt_id or "")
+                if tb is not None:
+                    if not (tb[0] - 2.5 <= pts[-1][0] <= tb[0] + tb[2] + 2.5 and tb[1] - 2.5 <= pts[-1][1] <= tb[1] + tb[3] + 2.5):
+                        overflow_warnings.append(f"{cid}: end endpoint {pts[-1]} detached (>2.5px) from target {tgt_id!r}")
 
     edge_colors = sorted({s.get("strokeColor", "#333333") for _, _, s, _, _ in resolved_edges} | {"#333333", "#666666", "#b85450"})
     defs_lines = []
@@ -1055,6 +1344,22 @@ def render_drawio_to_svg(
                         )
                     acc_y += lh
 
+            if is_container and shape_kind == "rect" and style.get("zonePill"):
+                zp_txt = style.get("zonePill", "").strip()
+                if zp_txt:
+                    zp_fill = style.get("zonePillFill", "#eef2ff")
+                    zp_col = style.get("zonePillColor", stroke)
+                    zp_w = max(72.0, len(zp_txt) * 6.5 + 16.0)
+                    zp_x = x + w - zp_w - 10.0
+                    zp_y = y + 6.0
+                    geom_svg += (
+                        f'<rect x="{zp_x:.1f}" y="{zp_y:.1f}" width="{zp_w:.1f}" height="18.0" rx="4" '
+                        f'fill="{escape(zp_fill)}" stroke="{escape(zp_col)}" stroke-width="0.8"/>'
+                        f'<text x="{zp_x + zp_w / 2.0:.1f}" y="{zp_y + 12.2:.1f}" text-anchor="middle" '
+                        f'font-family="\'Cascadia Code\',Consolas,ui-monospace,monospace" font-size="9.5" font-weight="700" '
+                        f'fill="{escape(zp_col)}">{escape(zp_txt)}</text>'
+                    )
+
             acc_y = cur_top
             for idx, line in enumerate(lines):
                 lfs = line_sizes[idx]
@@ -1126,10 +1431,10 @@ def render_drawio_to_svg(
             placed_pills.append((px0, py0, px1, py1))
             pill_bbox_attr = f' data-pill-bbox="{px0:.1f},{py0:.1f},{lbl_w:.1f},{lbl_h:.1f}"'
             if overflow_warnings is not None:
-                path_dist = _dist_rect_to_polyline((px0, py0, px1, py1), pts)
-                if path_dist > 72.0:
+                path_dist = _dist_pt_to_polyline(cx, cy, pts)
+                if path_dist > 24.0:
                     overflow_warnings.append(
-                        f"{cid} (edge pill): detached {path_dist:.1f}px from arrow polyline (max 72px)"
+                        f"{cid} (edge pill): center detached {path_dist:.1f}px from arrow polyline (max 24px)"
                     )
 
             t_start_y = cy - (len(lines) * line_h) / 2.0 + efont * 0.88
@@ -1153,15 +1458,15 @@ def render_drawio_to_svg(
             else:
                 pill_svg = (
                     f'<rect x="{px0:.1f}" y="{py0:.1f}" '
-                    f'width="{lbl_w:.1f}" height="{lbl_h:.1f}" rx="4" fill="#faf7f0" '
-                    f'stroke="#cfc8b8" stroke-width="1"/>' + "".join(text_els)
+                    f'width="{lbl_w:.1f}" height="{lbl_h:.1f}" rx="4" fill="#ffffff" '
+                    f'stroke="#cbd5e1" stroke-width="1"/>' + "".join(text_els)
                 )
 
         if style.get("shape") == "flexArrow":
             flex_poly = _render_flex_edge(
                 pts[0],
                 pts[-1],
-                style.get("fillColor", "#faf7f0"),
+                style.get("fillColor", "#ffffff"),
                 col,
                 str(stroke_w),
                 style,
@@ -1216,6 +1521,10 @@ def validate_svg_and_drawio(
             errors.append(f"{drawio_path.name} ({label}): forbidden token {leak.group(0)!r}")
         if "\u2197" in blob:
             errors.append(f"{drawio_path.name} ({label}): forbidden U+2197 glyph")
+        if drawio_path.stem not in LEGACY_UNMANAGED_STEMS:
+            beige = LEGACY_BEIGE_RE.search(blob)
+            if beige:
+                errors.append(f"{drawio_path.name} ({label}): forbidden legacy beige color {beige.group(0)!r}")
     if "&amp;amp;" in svg_text:
         errors.append(f"{drawio_path.name} (svg): double-escaped &amp;amp; entity")
 

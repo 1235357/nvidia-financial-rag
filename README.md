@@ -6,7 +6,7 @@ An evidence-first Python library and authenticated FastAPI adapter for financial
 
 > Editable diagram source: [`docs/figures/nvidia-rag-api-architecture.drawio`](docs/figures/nvidia-rag-api-architecture.drawio) · Full architectural deep-dive: [`docs/ARCHITECTURE-BLOG.md`](docs/ARCHITECTURE-BLOG.md)
 
-### Architecture Diagrams (`docs/figures/`)
+### Architecture Diagrams (`docs/figures/`, Clear-Paper v5)
 
 | Topic | Diagram (SVG) | Editable Source | Scope |
 | --- | --- | --- | --- |
