@@ -1,19 +1,19 @@
 <mxfile host="app.diagrams.net" modified="2026-12-10T18:00:00.000Z" agent="Spartina Forge v6" version="24.7.17">
   <diagram id="rag-triad-06c" name="RAG Triad Metrics &amp; IR Evaluation">
-    <mxGraphModel dx="960" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="400" background="#F7F5F0" canvasBorder="0">
+    <mxGraphModel dx="960" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="400" background="#fafaf8" canvasBorder="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="hdr_title" value="The RAG Triad &amp; Judge Calibration — Diagnosing Retrieval vs. Hallucination" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="20" y="10" width="920" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="uq" value="&lt;b&gt;User Query&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Intent + Qualifiers&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#1B1E23;strokeWidth=1.8;fontColor=#1B1E23;fontSize=15;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="uq" value="&lt;b&gt;User Query&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Intent + Qualifiers&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0a0a0a;strokeWidth=1.8;fontColor=#0a0a0a;fontSize=15;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="220" y="54" width="198" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="ctx" value="&lt;b&gt;Retrieved Context&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;R@K · P@K · NDCG&lt;/span&gt;" style="rounded=1;arcSize=10;chunkStack=1;stackCount=5;backFill=#ffffff;frontCount=3;whiteSpace=wrap;html=1;fillColor=#FEF9E7;strokeColor=#CA8A04;strokeWidth=1.8;fontColor=#1B1E23;fontSize=14.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="ctx" value="&lt;b&gt;Retrieved Context&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;R@K · P@K · NDCG&lt;/span&gt;" style="rounded=1;arcSize=10;chunkStack=1;stackCount=5;backFill=#ffffff;frontCount=3;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#7a5f00;strokeWidth=1.8;fontColor=#0a0a0a;fontSize=14.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="24" y="268" width="212" height="92" as="geometry" />
         </mxCell>
-        <mxCell id="ans" value="&lt;b&gt;Generated Answer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Claims + Spans&lt;/span&gt;" style="shape=document;size=0.15;whiteSpace=wrap;html=1;fillColor=#ECFDF3;strokeColor=#15803D;strokeWidth=1.8;fontColor=#1B1E23;fontSize=14.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="ans" value="&lt;b&gt;Generated Answer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Claims + Spans&lt;/span&gt;" style="shape=document;size=0.15;whiteSpace=wrap;html=1;fillColor=#f2f8e1;strokeColor=#4a6400;strokeWidth=1.8;fontColor=#0a0a0a;fontSize=14.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="398" y="268" width="212" height="92" as="geometry" />
         </mxCell>
         <mxCell id="e_11" value="Context Relevance" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=classic;endArrow=classic;strokeColor=#002fa7;strokeWidth=1.8;plainEdgeLabel=1;labelBackgroundColor=none;fontSize=12.5;fontColor=#1E293B;exitX=0.25;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="uq" target="ctx">
@@ -42,13 +42,13 @@
         <mxCell id="p_ir" value="Judge &amp; Calibration" style="rounded=1;arcSize=6;fillColor=#fffdf6;strokeColor=#b45309;strokeWidth=1.7;dashed=1;dashPattern=8 5;fontColor=#0F172A;fontSize=13;fontStyle=1;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;zonePill=BENCHMARK;zonePillFill=#fffbeb;zonePillColor=#b45309;html=1;container=1;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="654" y="54" width="284" height="306" as="geometry" />
         </mxCell>
-        <mxCell id="ir1" value="&lt;b&gt;MRR / MAP Ranking&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;1 / rank across Q&lt;/span&gt;" style="shape=process;size=11;whiteSpace=wrap;html=1;fillColor=#FFF3EC;strokeColor=#EA580C;strokeWidth=1.8;fontColor=#1B1E23;fontSize=14.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="ir1" value="&lt;b&gt;MRR / MAP Ranking&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;1 / rank across Q&lt;/span&gt;" style="shape=process;size=11;whiteSpace=wrap;html=1;fillColor=#fee8de;strokeColor=#ff6b35;strokeWidth=1.8;fontColor=#0a0a0a;fontSize=14.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="680" y="106" width="232" height="66" as="geometry" />
         </mxCell>
-        <mxCell id="ir2" value="&lt;b&gt;LLM-as-a-Judge Bias&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Guard Length / Position Bias&lt;/span&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FEF9E7;strokeColor=#CA8A04;strokeWidth=1.8;fontColor=#1B1E23;fontSize=13.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="ir2" value="&lt;b&gt;LLM-as-a-Judge Bias&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Guard Length / Position Bias&lt;/span&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fbf6e1;strokeColor=#7a5f00;strokeWidth=1.8;fontColor=#0a0a0a;fontSize=13.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="680" y="190" width="232" height="72" as="geometry" />
         </mxCell>
-        <mxCell id="ir3" value="&lt;b&gt;Golden Human Audit&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Calibrate Automated Scores&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF3;strokeColor=#15803D;strokeWidth=1.8;fontColor=#1B1E23;fontSize=13.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
+        <mxCell id="ir3" value="&lt;b&gt;Golden Human Audit&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12.5px;color:#475569&quot;&gt;Calibrate Automated Scores&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f2f8e1;strokeColor=#4a6400;strokeWidth=1.8;fontColor=#0a0a0a;fontSize=13.5;align=center;verticalAlign=middle;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="680" y="280" width="232" height="60" as="geometry" />
         </mxCell>
       </root>
