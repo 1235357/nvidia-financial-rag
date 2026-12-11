@@ -6,7 +6,7 @@ An evidence-first Python library and authenticated FastAPI adapter for financial
 
 > Editable diagram source: [`docs/figures/nvidia-rag-api-architecture.drawio`](docs/figures/nvidia-rag-api-architecture.drawio) · Full architectural deep-dive: [`docs/ARCHITECTURE-BLOG.md`](docs/ARCHITECTURE-BLOG.md)
 
-### Architecture Diagrams (`docs/figures/`, Clear-Paper v5)
+### Architecture Diagrams (`docs/figures/`, Clear-Paper v6)
 
 | Topic | Diagram (SVG) | Editable Source | Scope |
 | --- | --- | --- | --- |
@@ -15,11 +15,14 @@ An evidence-first Python library and authenticated FastAPI adapter for financial
 | Anyscale Quickstart E2E | [`01c-anyscale-quickstart-e2e.svg`](docs/figures/01c-anyscale-quickstart-e2e.svg) | [`.drawio`](docs/figures/01c-anyscale-quickstart-e2e.drawio) | Direct two-stage document chunking to prompt generation |
 | Threshold & Period Gate | [`03-ranking-vs-threshold.svg`](docs/figures/03-ranking-vs-threshold.svg) | [`.drawio`](docs/figures/03-ranking-vs-threshold.drawio) | `0.78` cosine gate & fiscal period decoy rejection |
 | Two-Stage Reranking | [`03d-biencoder-to-crossencoder-rerank.svg`](docs/figures/03d-biencoder-to-crossencoder-rerank.svg) | [`.drawio`](docs/figures/03d-biencoder-to-crossencoder-rerank.drawio) | Bi-encoder Top-50 recall -> cross-encoder Top-5 precision |
+| Three Reranking Paradigms | [`03f-reranking-paradigms-colbert.svg`](docs/figures/03f-reranking-paradigms-colbert.svg) | [`.drawio`](docs/figures/03f-reranking-paradigms-colbert.drawio) | LLM listwise vs. Cross-Encoder vs. ColBERT late interaction |
+| OCR & Dual-Index Tables | [`04d-ocr-table-dual-index.svg`](docs/figures/04d-ocr-table-dual-index.svg) | [`.drawio`](docs/figures/04d-ocr-table-dual-index.drawio) | Layout-aware OCR, header-prepended rows & dual persistence |
 | RAG Triad & Calibration | [`06c-rag-triad-metrics.svg`](docs/figures/06c-rag-triad-metrics.svg) | [`.drawio`](docs/figures/06c-rag-triad-metrics.drawio) | Context Relevance, Groundedness & Answer Relevance checks |
 | Structured Table Routing | [`09-structured-data-rag.svg`](docs/figures/09-structured-data-rag.svg) | [`.drawio`](docs/figures/09-structured-data-rag.drawio) | Vector vs. metadata filter vs. `ReportCatalog` cells |
 | Batch Ray Evaluation Blueprint | [`06b-eval-online-vs-batch-ray.svg`](docs/figures/06b-eval-online-vs-batch-ray.svg) | [`.drawio`](docs/figures/06b-eval-online-vs-batch-ray.drawio) | Decoupled online traffic vs. offline CPU/GPU eval workers |
 | Heterogeneous Ray Ingestion | [`10a-heterogeneous-ingestion-ray.svg`](docs/figures/10a-heterogeneous-ingestion-ray.svg) | [`.drawio`](docs/figures/10a-heterogeneous-ingestion-ray.drawio) | CPU parse/chunk actors -> GPU embed scaling blueprint |
 | Prefix-Affinity & Multi-Level Cache | [`10b-serving-prefix-multilevel-cache.svg`](docs/figures/10b-serving-prefix-multilevel-cache.svg) | [`.drawio`](docs/figures/10b-serving-prefix-multilevel-cache.drawio) | KV prefix routing & L1-L3 invalidation blueprint |
+| Speculative Decoding & Vector DBs | [`10c-ngram-speculative-and-vectordb-matrix.svg`](docs/figures/10c-ngram-speculative-and-vectordb-matrix.svg) | [`.drawio`](docs/figures/10c-ngram-speculative-and-vectordb-matrix.drawio) | N-gram look-ahead loop & 6-engine Vector DB matrix |
 
 This is an independent development project licensed under **AGPL-3.0-or-later**. Review [LICENSE](LICENSE) and [third-party and data rights](THIRD_PARTY.md) before integration. The mandatory PyMuPDF/MuPDF dependency has AGPL/commercial terms; this release does not promise unrestricted proprietary relicensing of the combined runtime.
 

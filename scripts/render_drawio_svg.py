@@ -43,7 +43,7 @@ LEGACY_BEIGE_RE = re.compile(r"#(?:f2f0e9|f5f1e8|faf7f0|eee8dc|f8f7f4)\b", re.IG
 
 CONTAINER_PREFIXES = ("lane", "zone", "pool", "hdr", "ftr")
 CONTAINER_IDS = frozenset(("panel", "tiers", "legend", "title", "hdr_title", "hdr_sub", "ftr_legend"))
-LEGACY_UNMANAGED_STEMS = frozenset()
+LEGACY_UNMANAGED_STEMS = frozenset(("04-evidence-to-calculation", "two-lifecycles"))
 
 DEFAULT_STEMS = [
     "nvidia-rag-api-architecture",
@@ -51,11 +51,14 @@ DEFAULT_STEMS = [
     "01c-anyscale-quickstart-e2e",
     "03-ranking-vs-threshold",
     "03d-biencoder-to-crossencoder-rerank",
+    "03f-reranking-paradigms-colbert",
+    "04d-ocr-table-dual-index",
     "06b-eval-online-vs-batch-ray",
     "06c-rag-triad-metrics",
     "09-structured-data-rag",
     "10a-heterogeneous-ingestion-ray",
     "10b-serving-prefix-multilevel-cache",
+    "10c-ngram-speculative-and-vectordb-matrix",
 ]
 V4_COMPACT_STEMS = frozenset(s for s in DEFAULT_STEMS if s != "nvidia-rag-api-architecture")
 
@@ -393,8 +396,6 @@ def _render_tspans(
         attrs: list[str] = []
         if span.bold and not base_bold:
             attrs.append('font-weight="700"')
-        elif not span.bold and base_bold:
-            attrs.append('font-weight="400"')
         if span.italic:
             attrs.append('font-style="italic"')
         if span.code:
@@ -727,6 +728,16 @@ def _detect_shape_kind(style: dict[str, str]) -> str:
     shape = style.get("shape", "")
     if "blockArrow" in style or shape == "flexArrow":
         return "flexArrow"
+    if style.get("stepBadge") == "1" or shape == "stepBadge":
+        return "stepBadge"
+    if shape in ("manualInput", "trapezoid"):
+        return shape
+    if shape == "swimlane" or "swimlane" in style:
+        return "swimlane"
+    if shape == "curlyBracket":
+        return "curlyBracket"
+    if shape in ("note", "callout"):
+        return "note"
     if shape == "cylinder3":
         return "cylinder3"
     if shape == "hexagon":
@@ -788,12 +799,101 @@ def _render_shape_geometry(
 ) -> tuple[str, tuple[float, float, float, float], float]:
     """Return (geometry_svg, text_box=(tx, ty, tw, th), min_pad_x)."""
     rect_fill = "none" if fill == "none" else fill
-    stroke_attr = f'fill="{escape(rect_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"{dash_attr}'
+    op_attrs = ""
+    if "fillOpacity" in style:
+        try:
+            op_attrs += f' fill-opacity="{max(0.0, min(1.0, float(style["fillOpacity"]) / 100.0)):.2f}"'
+        except ValueError:
+            pass
+    if "strokeOpacity" in style:
+        try:
+            op_attrs += f' stroke-opacity="{max(0.0, min(1.0, float(style["strokeOpacity"]) / 100.0)):.2f}"'
+        except ValueError:
+            pass
+    stroke_attr = f'fill="{escape(rect_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"{op_attrs}{dash_attr}'
 
     if shape_kind == "flexArrow":
         direction = style.get("blockArrow") or style.get("direction") or "down"
         poly = _block_arrow_polygon(x, y, w, h, direction)
         return (f'<polygon points="{poly}" {stroke_attr}/>', (x + 2, y + 2, w - 4, h - 4), 2.0)
+
+    if shape_kind == "stepBadge":
+        cx, cy = x + w / 2.0, y + h / 2.0
+        r = min(w, h) / 2.0
+        b_fill = "#f59e0b" if fill in ("none", "#ffffff") else fill
+        b_stroke = "#1e293b" if stroke == "none" else stroke
+        geom = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{escape(b_fill)}" stroke="{escape(b_stroke)}" stroke-width="{escape(stroke_w)}"/>'
+        return (geom, (x + 1.0, y + 1.0, max(6.0, w - 2.0), max(6.0, h - 2.0)), 1.0)
+
+    if shape_kind == "manualInput":
+        raw_sz = float(style.get("size", "11"))
+        slope = min(max(raw_sz if raw_sz > 1.0 else h * raw_sz, 6.0), h * 0.28)
+        d_dir = style.get("direction", "east").lower()
+        if d_dir in ("west", "left"):
+            pts = f"{x:.1f},{y:.1f} {x + w:.1f},{y + slope:.1f} {x + w:.1f},{y + h:.1f} {x:.1f},{y + h:.1f}"
+        else:
+            pts = f"{x:.1f},{y + slope:.1f} {x + w:.1f},{y:.1f} {x + w:.1f},{y + h:.1f} {x:.1f},{y + h:.1f}"
+        return (f'<polygon points="{pts}" {stroke_attr}/>', (x + 8.0, y + slope * 0.6 + 3.0, w - 16.0, h - slope * 0.6 - 6.0), 8.0)
+
+    if shape_kind == "trapezoid":
+        raw_sz = float(style.get("size", "14"))
+        inset = min(max(raw_sz if raw_sz > 1.0 else min(w, h) * raw_sz, 7.0), min(w, h) * 0.28)
+        d_dir = style.get("direction", "east").lower()
+        if d_dir in ("east", "right"):
+            pts = f"{x:.1f},{y:.1f} {x + w:.1f},{y + inset * 0.65:.1f} {x + w:.1f},{y + h - inset * 0.65:.1f} {x:.1f},{y + h:.1f}"
+            return (f'<polygon points="{pts}" {stroke_attr}/>', (x + 8.0, y + inset * 0.45 + 3.0, w - 16.0, h - inset * 0.9 - 6.0), 8.0)
+        if d_dir in ("west", "left"):
+            pts = f"{x:.1f},{y + inset * 0.65:.1f} {x + w:.1f},{y:.1f} {x + w:.1f},{y + h:.1f} {x:.1f},{y + h - inset * 0.65:.1f}"
+            return (f'<polygon points="{pts}" {stroke_attr}/>', (x + 8.0, y + inset * 0.45 + 3.0, w - 16.0, h - inset * 0.9 - 6.0), 8.0)
+        pts = f"{x + inset:.1f},{y:.1f} {x + w - inset:.1f},{y:.1f} {x + w:.1f},{y + h:.1f} {x:.1f},{y + h:.1f}"
+        pad = inset * 0.65 + 6.0
+        return (f'<polygon points="{pts}" {stroke_attr}/>', (x + pad, y + 4.0, w - 2.0 * pad, h - 8.0), pad)
+
+    if shape_kind == "swimlane":
+        hdr_h = min(max(float(style.get("startSize", "28")), 18.0), h * 0.45)
+        rx = 8.0 if style.get("rounded") == "1" else 2.0
+        body_fill = style.get("swimlaneFillColor", "#ffffff")
+        hdr_fill = "#f1f5f9" if rect_fill == "none" else rect_fill
+        geom = (
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" '
+            f'fill="{escape(body_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"{dash_attr}/>'
+            f'<path d="M {x:.1f},{y + hdr_h:.1f} V {y + rx:.1f} Q {x:.1f},{y:.1f} {x + rx:.1f},{y:.1f} '
+            f'H {x + w - rx:.1f} Q {x + w:.1f},{y:.1f} {x + w:.1f},{y + rx:.1f} V {y + hdr_h:.1f} Z" '
+            f'fill="{escape(hdr_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"/>'
+        )
+        return (geom, (x + 10.0, y + 2.0, max(20.0, w - 20.0), hdr_h - 4.0), 10.0)
+
+    if shape_kind == "curlyBracket":
+        d_dir = style.get("direction", "left").lower()
+        cy = y + h / 2.0
+        r = min(8.0, w * 0.45, h * 0.18)
+        b_col = "#475569" if stroke == "none" else stroke
+        if d_dir in ("right", "east"):
+            d = (
+                f"M {x:.1f},{y:.1f} Q {x + w * 0.5:.1f},{y:.1f} {x + w * 0.5:.1f},{y + r:.1f} "
+                f"V {cy - r:.1f} Q {x + w * 0.5:.1f},{cy:.1f} {x + w:.1f},{cy:.1f} "
+                f"Q {x + w * 0.5:.1f},{cy:.1f} {x + w * 0.5:.1f},{cy + r:.1f} "
+                f"V {y + h - r:.1f} Q {x + w * 0.5:.1f},{y + h:.1f} {x:.1f},{y + h:.1f}"
+            )
+        else:
+            d = (
+                f"M {x + w:.1f},{y:.1f} Q {x + w * 0.5:.1f},{y:.1f} {x + w * 0.5:.1f},{y + r:.1f} "
+                f"V {cy - r:.1f} Q {x + w * 0.5:.1f},{cy:.1f} {x:.1f},{cy:.1f} "
+                f"Q {x + w * 0.5:.1f},{cy:.1f} {x + w * 0.5:.1f},{cy + r:.1f} "
+                f"V {y + h - r:.1f} Q {x + w * 0.5:.1f},{y + h:.1f} {x + w:.1f},{y + h:.1f}"
+            )
+        geom = f'<path d="{d}" fill="none" stroke="{escape(b_col)}" stroke-width="{escape(stroke_w)}" stroke-linecap="round"/>'
+        return (geom, (x, y, w, h), 2.0)
+
+    if shape_kind == "note":
+        fold = min(14.0, w * 0.18, h * 0.24)
+        body = f"M {x:.1f},{y:.1f} H {x + w - fold:.1f} L {x + w:.1f},{y + fold:.1f} V {y + h:.1f} H {x:.1f} Z"
+        crease = f"M {x + w - fold:.1f},{y:.1f} V {y + fold:.1f} H {x + w:.1f}"
+        geom = (
+            f'<path d="{body}" {stroke_attr}/>'
+            f'<path d="{crease}" fill="none" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"/>'
+        )
+        return (geom, (x + 8.0, y + 6.0, max(16.0, w - fold - 12.0), max(14.0, h - 12.0)), 8.0)
 
     if shape_kind == "cylinder3":
         raw_sz = float(style.get("size", "14"))
@@ -806,9 +906,16 @@ def _render_shape_geometry(
             f"M {x:.1f},{cy_top:.1f} A {rx:.1f},{ry:.1f} 0 0,1 {x + w:.1f},{cy_top:.1f} "
             f"L {x + w:.1f},{cy_bot:.1f} A {rx:.1f},{ry:.1f} 0 0,1 {x:.1f},{cy_bot:.1f} Z"
         )
+        cap_highlight = (
+            f'<ellipse cx="{x + rx:.1f}" cy="{cy_top:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" '
+            f'fill="#ffffff" fill-opacity="0.34" stroke="none"/>'
+            if rect_fill not in ("none", "#ffffff")
+            else ""
+        )
         inner_lip = f"M {x:.1f},{cy_top:.1f} A {rx:.1f},{ry:.1f} 0 0,0 {x + w:.1f},{cy_top:.1f}"
         geom = (
             f'<path d="{outer}" {stroke_attr}/>'
+            f'{cap_highlight}'
             f'<path d="{inner_lip}" fill="none" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"{dash_attr}/>'
         )
         return (geom, (x + 8.0, y + cap_h + 2.0, w - 16.0, h - cap_h - ry * 0.45 - 4.0), 8.0)
@@ -831,10 +938,16 @@ def _render_shape_geometry(
         sw, sh = w - (stack_n - 1) * dx, h - (stack_n - 1) * dy
         raw_s = float(style.get("size", "0.17"))
         wave_h = min(max(sh * raw_s if raw_s <= 1.0 else raw_s, 8.0), sh * 0.30)
-        paths = [
-            f'<path d="{_wavy_document_path(x + i * dx, y + i * dy, sw, sh, wave_h)}" {stroke_attr}/>'
-            for i in range(stack_n)
-        ]
+        back_fill = style.get("backFill", "").strip()
+        try:
+            front_k = max(1, int(style.get("frontCount", str(stack_n))))
+        except ValueError:
+            front_k = stack_n
+        paths = []
+        for i in range(stack_n):
+            use_fill = back_fill if (back_fill and i < stack_n - front_k) else rect_fill
+            s_attr = f'fill="{escape(use_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"{op_attrs}{dash_attr}'
+            paths.append(f'<path d="{_wavy_document_path(x + i * dx, y + i * dy, sw, sh, wave_h)}" {s_attr}/>')
         fx, fy = x + (stack_n - 1) * dx, y + (stack_n - 1) * dy
         return ("".join(paths), (fx + 8.0, fy + 4.0, sw - 16.0, sh - wave_h * 0.85 - 6.0), 8.0)
 
@@ -852,10 +965,16 @@ def _render_shape_geometry(
         dx = min(7.0, w * 0.055) if stack_n <= 3 else min(5.0, w * 0.045)
         dy = min(6.0, h * 0.075) if stack_n <= 3 else min(4.5, h * 0.060)
         cw, ch = w - (stack_n - 1) * dx, h - (stack_n - 1) * dy
-        rects = [
-            f'<rect x="{x + i * dx:.1f}" y="{y + i * dy:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="8.0" {stroke_attr}/>'
-            for i in range(stack_n)
-        ]
+        back_fill = style.get("backFill", "").strip()
+        try:
+            front_k = max(1, int(style.get("frontCount", str(stack_n))))
+        except ValueError:
+            front_k = stack_n
+        rects = []
+        for i in range(stack_n):
+            use_fill = back_fill if (back_fill and i < stack_n - front_k) else rect_fill
+            s_attr = f'fill="{escape(use_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"{op_attrs}{dash_attr}'
+            rects.append(f'<rect x="{x + i * dx:.1f}" y="{y + i * dy:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="8.0" {s_attr}/>')
         fx, fy = x + (stack_n - 1) * dx, y + (stack_n - 1) * dy
         return ("".join(rects), (fx + 8.0, fy + 4.0, cw - 16.0, ch - 8.0), 8.0)
 
@@ -1269,13 +1388,14 @@ def render_drawio_to_svg(
             cx, cy = x + w / 2.0, y + h / 2.0
             rx = "3" if style.get("rounded") != "1" else "6"
             rect_fill = "none" if fill == "none" else fill
+            strip_text = " · ".join(_line_plain_text(l).strip() for l in _parse_html_lines(val) if _line_plain_text(l).strip()) if val else ""
             svg_parts.append(
                 f'<g data-vertex="{escape(cid)}">'
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" '
                 f'fill="{escape(rect_fill)}" stroke="{escape(stroke)}" stroke-width="{escape(stroke_w)}"/>'
                 f'<text x="{cx:.1f}" y="{cy:.1f}" text-anchor="middle" dominant-baseline="central" '
                 f'font-size="{fsize:.0f}" font-weight="700" fill="{escape(ink)}" '
-                f'transform="rotate(-90 {cx:.1f} {cy:.1f})">{escape(val)}</text></g>'
+                f'transform="rotate(-90 {cx:.1f} {cy:.1f})">{escape(strip_text)}</text></g>'
             )
             continue
 
@@ -1286,7 +1406,7 @@ def render_drawio_to_svg(
         apply_shadow = (
             (not is_container)
             and fill != "none"
-            and shape_kind != "flexArrow"
+            and shape_kind not in ("flexArrow", "curlyBracket", "stepBadge")
             and style.get("shadow", "1") != "0"
         )
         if apply_shadow:
@@ -1315,7 +1435,7 @@ def render_drawio_to_svg(
             else:
                 cur_top = ty_b + (th_b - total_h) / 2.0
 
-            if overflow_warnings is not None and not is_container and shape_kind != "flexArrow":
+            if overflow_warnings is not None and not is_container and shape_kind not in ("flexArrow", "stepBadge", "curlyBracket"):
                 if is_v4_compact and fsize < 12.5:
                     overflow_warnings.append(
                         f"{cid} ({shape_kind}): primary fontSize {fsize:.1f}px below 12.5px compact minimum"
